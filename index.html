@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>SuMeowKing 2026 ✦ 限定紀念卡包</title>
+  <title>SuMeowKing ✦ 3rd Anniversary 限定紀念卡包</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -59,6 +59,16 @@
       100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
     }
 
+    /* 彩帶與愛心粒子畫布 */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 150;
+    }
+
     /* 手遊翻牌閃光層 */
     .gacha-flash {
       position: fixed;
@@ -68,11 +78,9 @@
       opacity: 0;
       background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,170,230,0.6) 45%, transparent 80%);
     }
-    .gacha-flash.flash-normal {
-      animation: gachaBurst 0.65s ease-out forwards;
-    }
+    .gacha-flash.flash-normal { animation: gachaBurst 0.65s ease-out forwards; }
     .gacha-flash.flash-gold {
-      background: radial-gradient(circle, #fff 0%, rgba(255, 224, 110, 0.85) 40%, rgba(255, 133, 192, 0.4) 70%, transparent 90%);
+      background: radial-gradient(circle, #fff 0%, rgba(255, 224, 110, 0.88) 40%, rgba(255, 133, 192, 0.45) 70%, transparent 90%);
       animation: gachaBurstGold 0.9s ease-out forwards;
     }
     @keyframes gachaBurst {
@@ -86,7 +94,7 @@
       100% { opacity: 0; transform: scale(1.4); }
     }
 
-    /* 頂部標題 */
+    /* 頂部標題與 3 週年燙金標章 */
     header {
       position: relative;
       z-index: 10;
@@ -95,23 +103,35 @@
     }
     .badge-top {
       display: inline-block;
-      padding: 4px 14px;
+      padding: 5px 16px;
       border-radius: 999px;
-      background: rgba(255, 182, 230, 0.2);
-      border: 1px solid rgba(255, 200, 240, 0.45);
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.25), rgba(255, 133, 192, 0.28), rgba(251, 191, 36, 0.25));
+      border: 1px solid rgba(253, 224, 71, 0.65);
       font-size: 12px;
+      font-weight: 700;
       letter-spacing: 1.5px;
-      color: #ffd6f0;
+      color: #fef08a;
       margin-bottom: 6px;
       backdrop-filter: blur(8px);
+      box-shadow: 0 0 16px rgba(253, 224, 71, 0.25);
     }
     h1 {
       font-size: clamp(22px, 5vw, 30px);
       font-weight: 700;
-      background: linear-gradient(90deg, #fff, #ffc4e8, #d8b4ff, #fff);
+      background: linear-gradient(90deg, #fff, #ffe082, #ffc4e8, #d8b4ff, #fff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-shadow: 0 2px 18px rgba(255, 133, 192, 0.35);
+    }
+    .days-counter {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #f3d1ff;
+      letter-spacing: 0.5px;
+    }
+    .days-counter strong {
+      color: #fef08a;
+      font-weight: 700;
     }
 
     main {
@@ -130,11 +150,7 @@
     .hidden { display: none !important; }
 
     /* ==================== 階段零：通關密語 ==================== */
-    #lock-stage {
-      width: 100%;
-      max-width: 360px;
-      animation: fadeIn 0.6s ease;
-    }
+    #lock-stage { width: 100%; max-width: 360px; animation: fadeIn 0.6s ease; }
     .lock-card {
       background: var(--glass);
       border: 1.5px solid var(--glass-border);
@@ -152,11 +168,7 @@
       60% { transform: translateX(-6px); }
       80% { transform: translateX(6px); }
     }
-    .lock-icon {
-      font-size: 48px;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 4px 12px rgba(255, 180, 230, 0.55));
-    }
+    .lock-icon { font-size: 48px; margin-bottom: 10px; filter: drop-shadow(0 4px 12px rgba(255, 180, 230, 0.55)); }
     .lock-title { font-size: 20px; font-weight: 700; color: #ffe6f5; margin-bottom: 6px; }
     .lock-hint { font-size: 13px; color: #e9c6ff; margin-bottom: 20px; line-height: 1.5; }
     .lock-input {
@@ -174,27 +186,18 @@
       margin-bottom: 14px;
     }
     .lock-input::placeholder { color: rgba(255, 220, 245, 0.45); }
-    .lock-input:focus {
-      border-color: #ff9ed2;
-      box-shadow: 0 0 16px rgba(255, 133, 192, 0.45);
-    }
+    .lock-input:focus { border-color: #ff9ed2; box-shadow: 0 0 16px rgba(255, 133, 192, 0.45); }
     .lock-error { min-height: 20px; font-size: 13px; color: #ffb3c6; margin-bottom: 10px; }
 
     /* ==================== 階段一：卡包 ==================== */
-    #pack-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
-      animation: fadeIn 0.6s ease;
-    }
+    #pack-stage { display: flex; flex-direction: column; align-items: center; gap: 22px; animation: fadeIn 0.6s ease; }
     .pack-wrapper {
       position: relative;
-      width: 260px;
-      height: 400px;
+      width: 264px;
+      height: 405px;
       cursor: pointer;
       transition: transform 0.3s ease;
-      filter: drop-shadow(0 20px 35px rgba(255, 105, 180, 0.35));
+      filter: drop-shadow(0 20px 35px rgba(255, 105, 180, 0.38));
     }
     .pack-wrapper:hover { transform: translateY(-6px) scale(1.02); }
     .pack-wrapper.opening { animation: packShake 0.55s ease forwards; }
@@ -212,7 +215,7 @@
       height: 100%;
       border-radius: 18px;
       background: linear-gradient(145deg, #ff9ed2 0%, #c084fc 48%, #7e3af2 100%);
-      border: 2px solid rgba(255, 255, 255, 0.65);
+      border: 2px solid rgba(253, 224, 71, 0.75);
       position: relative;
       overflow: hidden;
       display: flex;
@@ -244,7 +247,18 @@
       100% { transform: translateX(60%) rotate(15deg); }
     }
 
-    .pack-emblem { font-size: 54px; margin-bottom: 10px; filter: drop-shadow(0 4px 12px rgba(255,255,255,0.6)); }
+    .pack-anniv {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
+      color: #422006;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(253, 224, 71, 0.5);
+    }
+    .pack-emblem { font-size: 52px; margin-bottom: 10px; filter: drop-shadow(0 4px 12px rgba(255,255,255,0.6)); }
     .pack-title {
       font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
       font-size: 24px;
@@ -261,7 +275,7 @@
       background: rgba(255,255,255,0.25);
       border: 1px solid rgba(255,255,255,0.5);
     }
-    .pack-count { position: absolute; bottom: 34px; font-size: 12px; letter-spacing: 2px; opacity: 0.9; }
+    .pack-count { position: absolute; bottom: 34px; font-size: 12px; letter-spacing: 2px; opacity: 0.92; }
 
     .hint-text { font-size: 14px; color: #f8d4f0; animation: pulse 1.8s infinite; text-align: center; }
     @keyframes pulse {
@@ -270,14 +284,7 @@
     }
 
     /* ==================== 階段二：單張抽卡 3D 檢視 ==================== */
-    #reveal-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      width: 100%;
-      animation: fadeIn 0.5s ease;
-    }
+    #reveal-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; animation: fadeIn 0.5s ease; }
     .progress-bar { display: flex; gap: 8px; align-items: center; }
     .prog-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: all 0.3s ease; }
     .prog-dot.active {
@@ -295,9 +302,7 @@
       cursor: pointer;
       touch-action: none;
     }
-    .card-scene.card-enter {
-      animation: cardDropIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .card-scene.card-enter { animation: cardDropIn 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes cardDropIn {
       0% { opacity: 0; transform: translateY(28px) scale(0.86); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -308,11 +313,9 @@
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.15s ease-out;
+      transition: transform 0.14s ease-out;
     }
-    .card-rotator.is-flipping {
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .card-rotator.is-flipping { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
     .card-face {
       position: absolute;
       inset: 0;
@@ -323,7 +326,7 @@
       box-shadow: 0 18px 40px rgba(20, 5, 35, 0.55), 0 0 0 2px rgba(255, 255, 255, 0.35);
     }
     .card-face.is-mur {
-      box-shadow: 0 0 28px rgba(255, 224, 130, 0.75), 0 18px 42px rgba(20, 5, 35, 0.6), 0 0 0 3px #ffe082;
+      box-shadow: 0 0 28px rgba(255, 224, 130, 0.78), 0 18px 42px rgba(20, 5, 35, 0.6), 0 0 0 3px #ffe082;
     }
 
     .card-front { background: #231130; }
@@ -343,7 +346,7 @@
       background-size: 240% 240%;
       background-position: var(--holo-x, 50%) var(--holo-y, 50%);
       mix-blend-mode: color-dodge;
-      opacity: 0.75;
+      opacity: 0.78;
     }
     .glare-overlay {
       position: absolute;
@@ -358,7 +361,6 @@
       mix-blend-mode: overlay;
     }
 
-    /* 背面容器（包含：未翻開神秘卡背 + 翻開後的回憶故事） */
     .card-back {
       transform: rotateY(180deg);
       background: linear-gradient(155deg, #3c1752 0%, #5c246e 50%, #3a184d 100%);
@@ -367,7 +369,6 @@
       flex-direction: column;
     }
 
-    /* 神秘卡背樣式 */
     .mystery-cover {
       width: 100%;
       height: 100%;
@@ -392,22 +393,12 @@
       position: relative;
       overflow: hidden;
     }
-    .mystery-icon {
-      font-size: 58px;
-      animation: floatIcon 2s ease-in-out infinite;
-      filter: drop-shadow(0 0 18px rgba(255, 160, 225, 0.8));
-    }
+    .mystery-icon { font-size: 58px; animation: floatIcon 2s ease-in-out infinite; filter: drop-shadow(0 0 18px rgba(255, 160, 225, 0.8)); }
     @keyframes floatIcon {
       0%, 100% { transform: translateY(0) scale(1); }
       50% { transform: translateY(-6px) scale(1.06); }
     }
-    .mystery-label {
-      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: #ffe4f6;
-    }
+    .mystery-label { font-family: 'Fredoka', 'Noto Sans TC', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 2px; color: #ffe4f6; }
     .mystery-tap {
       font-size: 12px;
       padding: 5px 14px;
@@ -417,37 +408,19 @@
       color: #fff;
     }
 
-    /* MUR 壓軸大獎專屬「出金」神秘卡背 */
     .card-back.mystery-gold {
       border-color: #fde047;
-      box-shadow: 0 0 34px rgba(253, 224, 71, 0.8), 0 0 16px rgba(255, 133, 192, 0.7);
       animation: goldPulse 1.6s ease-in-out infinite;
     }
-    .card-back.mystery-gold .mystery-cover {
-      background: radial-gradient(circle at center, #a16207 0%, #581c87 60%, #2e1065 100%);
-    }
-    .card-back.mystery-gold .mystery-frame {
-      border-color: rgba(253, 224, 71, 0.85);
-    }
-    .card-back.mystery-gold .mystery-label {
-      color: #fef08a;
-      text-shadow: 0 0 14px rgba(253, 224, 71, 0.8);
-    }
+    .card-back.mystery-gold .mystery-cover { background: radial-gradient(circle at center, #a16207 0%, #581c87 60%, #2e1065 100%); }
+    .card-back.mystery-gold .mystery-frame { border-color: rgba(253, 224, 71, 0.85); }
+    .card-back.mystery-gold .mystery-label { color: #fef08a; text-shadow: 0 0 14px rgba(253, 224, 71, 0.8); }
     @keyframes goldPulse {
       0%, 100% { box-shadow: 0 0 22px rgba(253, 224, 71, 0.65), 0 18px 40px rgba(20, 5, 35, 0.6); }
       50% { box-shadow: 0 0 42px rgba(253, 224, 71, 0.95), 0 18px 40px rgba(20, 5, 35, 0.6); }
     }
 
-    /* 回憶故事背面 */
-    .story-content {
-      width: 100%;
-      height: 100%;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-    }
+    .story-content { width: 100%; height: 100%; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
     .back-rarity {
       display: inline-block;
       align-self: center;
@@ -464,16 +437,7 @@
     .back-title { font-size: 20px; font-weight: 700; margin-top: 10px; color: #ffe6f5; }
     .back-meta { font-size: 13px; color: #e4b8ff; margin-top: 6px; }
     .back-divider { width: 48px; height: 2px; background: rgba(255, 200, 240, 0.5); margin: 14px auto; border-radius: 2px; }
-    .back-note {
-      font-size: 14.5px;
-      line-height: 1.75;
-      color: #fff5fc;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      white-space: pre-line;
-    }
+    .back-note { font-size: 14.5px; line-height: 1.75; color: #fff5fc; flex: 1; display: flex; align-items: center; justify-content: center; white-space: pre-line; }
     .back-footer { font-size: 11px; letter-spacing: 1px; color: rgba(255, 215, 245, 0.65); }
 
     .controls { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; min-height: 44px; }
@@ -493,27 +457,13 @@
     }
     .btn-glass { background: var(--glass); color: #fff; border: 1px solid var(--glass-border); backdrop-filter: blur(10px); }
     .btn-glass:hover { background: rgba(255,255,255,0.24); }
-    .btn-primary {
-      background: linear-gradient(90deg, #ff7eb9, #c084fc);
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(255, 126, 185, 0.45);
-    }
+    .btn-primary { background: linear-gradient(90deg, #ff7eb9, #c084fc); color: #fff; box-shadow: 0 6px 20px rgba(255, 126, 185, 0.45); }
     .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .btn-gold {
-      background: linear-gradient(90deg, #fbbf24, #f472b6);
-      color: #fff;
-      box-shadow: 0 6px 22px rgba(251, 191, 36, 0.45);
-    }
+    .btn-gold { background: linear-gradient(90deg, #fbbf24, #f472b6); color: #fff; box-shadow: 0 6px 22px rgba(251, 191, 36, 0.45); }
 
     /* ==================== 階段三：5 張圖鑑全覽 ==================== */
     #gallery-stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; animation: fadeIn 0.6s ease; }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 16px;
-      width: 100%;
-      max-width: 860px;
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 16px; width: 100%; max-width: 860px; }
     .mini-card {
       background: var(--glass);
       border: 1px solid var(--glass-border);
@@ -529,32 +479,70 @@
     .mini-card-name { margin-top: 8px; font-size: 13px; font-weight: 600; color: #ffe8f7; }
     .mini-card-rarity { font-size: 11px; color: #e4b8ff; margin-top: 2px; }
 
-    /* ==================== 彩蛋彈窗 ==================== */
+    /* ==================== 3 週年彩蛋與兌換券彈窗 ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 6, 32, 0.78);
+      background: rgba(20, 6, 32, 0.8);
       backdrop-filter: blur(8px);
       z-index: 100;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       animation: fadeIn 0.3s ease;
+      overflow-y: auto;
     }
     .modal-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: linear-gradient(155deg, #431a5c, #6b2575);
-      border: 2px solid rgba(255, 200, 240, 0.55);
+      border: 2px solid rgba(253, 224, 71, 0.55);
       border-radius: 24px;
-      padding: 28px 24px;
+      padding: 26px 22px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(255, 105, 180, 0.35);
+      box-shadow: 0 20px 50px rgba(255, 105, 180, 0.38);
     }
-    .modal-emoji { font-size: 46px; margin-bottom: 10px; }
-    .modal-title { font-size: 21px; font-weight: 700; color: #ffe6f5; margin-bottom: 12px; }
-    .modal-text { font-size: 15px; line-height: 1.8; color: #fff4fc; white-space: pre-line; margin-bottom: 22px; }
+    .modal-emoji { font-size: 42px; margin-bottom: 8px; }
+    .modal-title { font-size: 20px; font-weight: 700; color: #fef08a; margin-bottom: 10px; }
+    .modal-text { font-size: 14.5px; line-height: 1.75; color: #fff4fc; white-space: pre-line; margin-bottom: 18px; }
+
+    /* 3 週年實體風格兌換券 */
+    .voucher-ticket {
+      position: relative;
+      background: linear-gradient(135deg, rgba(255, 224, 130, 0.18), rgba(255, 133, 192, 0.24));
+      border: 2px dashed rgba(253, 224, 71, 0.8);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+    .voucher-ticket:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(253, 224, 71, 0.35); }
+    .voucher-tag { font-size: 11px; letter-spacing: 2px; color: #fef08a; font-weight: 700; margin-bottom: 4px; }
+    .voucher-name { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .voucher-desc { font-size: 12.5px; color: #ffd9f2; }
+    .voucher-stamp {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%) rotate(-14deg) scale(1.8);
+      opacity: 0;
+      padding: 4px 10px;
+      border: 2.5px solid #ff85c0;
+      border-radius: 8px;
+      color: #ff9ed2;
+      background: rgba(58, 16, 75, 0.85);
+      font-size: 13px;
+      font-weight: 700;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .voucher-ticket.claimed .voucher-stamp {
+      opacity: 1;
+      transform: translateY(-50%) rotate(-14deg) scale(1);
+    }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
@@ -565,11 +553,13 @@
 <body>
 
   <div class="sparkles-bg" id="sparkles-bg"></div>
+  <canvas id="confetti-canvas"></canvas>
   <div class="gacha-flash" id="gacha-flash"></div>
 
   <header>
-    <div class="badge-top">✦ SUMEOWKING 2026 VOL.1 ✦</div>
-    <h1>限定紀念閃卡包</h1>
+    <div class="badge-top">✦ 3RD ANNIVERSARY • 2026 VOL.1 ✦</div>
+    <h1>三週年限定紀念閃卡包</h1>
+    <div class="days-counter" id="days-counter"></div>
   </header>
 
   <main>
@@ -581,7 +571,7 @@
         <div class="lock-hint" id="lock-hint"></div>
         <input type="text" class="lock-input" id="passcode-input" placeholder="輸入密語解鎖..." autocomplete="off" />
         <div class="lock-error" id="lock-error"></div>
-        <button class="btn btn-primary" id="unlock-btn" style="width: 100%;">✨ 解鎖專屬卡包 ✨</button>
+        <button class="btn btn-primary" id="unlock-btn" style="width: 100%;">✨ 解鎖 3 週年卡包 ✨</button>
       </div>
     </section>
 
@@ -590,13 +580,14 @@
       <div class="pack-wrapper" id="pack-btn">
         <div class="pack-body">
           <div class="pack-shine"></div>
+          <div class="pack-anniv">★ 3RD ANNIVERSARY ★</div>
           <div class="pack-emblem">🎀</div>
           <div class="pack-title">SuMeowKing</div>
-          <div class="pack-sub">2026 專屬紀念版</div>
+          <div class="pack-sub">三週年專屬紀念版</div>
           <div class="pack-count">內含 5 張限定閃卡</div>
         </div>
       </div>
-      <div class="hint-text">✨ 點擊卡包撕開，看看裡面有什麼 ✨</div>
+      <div class="hint-text">✨ 點擊卡包撕開，迎接我們的 3 週年驚喜 ✨</div>
     </section>
 
     <!-- 階段二：單張 3D 閃卡檢視 -->
@@ -612,7 +603,6 @@
           </div>
 
           <div class="card-face card-back" id="card-back">
-            <!-- 未揭曉時的神秘卡背 -->
             <div class="mystery-cover" id="mystery-cover">
               <div class="mystery-frame">
                 <div class="pack-shine"></div>
@@ -622,7 +612,6 @@
               </div>
             </div>
 
-            <!-- 揭曉後的回憶故事背面 -->
             <div class="story-content hidden" id="story-content">
               <div>
                 <div class="back-rarity" id="back-rarity">AR</div>
@@ -648,33 +637,39 @@
     <!-- 階段三：全覽圖鑑 -->
     <section id="gallery-stage" class="hidden">
       <div class="controls">
-        <button class="btn btn-gold" id="easter-btn">🎁 開啟通關隱藏彩蛋</button>
+        <button class="btn btn-gold" id="easter-btn">🎁 開啟 3 週年隱藏彩蛋</button>
         <button class="btn btn-glass" id="replay-btn">✨ 重新開包</button>
       </div>
       <div class="gallery-grid" id="gallery-grid"></div>
     </section>
   </main>
 
-  <!-- 隱藏彩蛋彈窗 -->
+  <!-- 3 週年隱藏彩蛋＋兌換券彈窗 -->
   <div class="modal-backdrop hidden" id="easter-modal">
     <div class="modal-box">
-      <div class="modal-emoji">💌</div>
+      <div class="modal-emoji">🎂💌</div>
       <div class="modal-title" id="easter-title"></div>
       <div class="modal-text" id="easter-text"></div>
+
+      <div class="voucher-ticket" id="voucher-ticket">
+        <div class="voucher-tag">✦ 3RD ANNIVERSARY VOUCHER ✦</div>
+        <div class="voucher-name" id="voucher-name"></div>
+        <div class="voucher-desc" id="voucher-desc"></div>
+        <div class="voucher-stamp">已領取 💖</div>
+      </div>
+
       <button class="btn btn-primary" id="close-modal-btn">收進心裡 💖</button>
     </div>
   </div>
 
   <script>
     // =================================================================
-    // ★ 通關密語設定（支援數字、符號、英文或中文）
+    // ★ 個人化設定區（通關密語、在一起日期、卡片文案、3 週年兌換券）
     // =================================================================
     const PASSCODE = "88-1";
     const PASSCODE_HINT = "提示：只有我們知道的專屬通關密語 💜";
+    const START_DATE = "2023-12-22"; // 在一起的日期（自動計算天數）
 
-    // =================================================================
-    // ★ 這裡可以自由修改你的卡片資料
-    // =================================================================
     const CARDS = [
       {
         image: "images/sumeowking01.webp",
@@ -714,17 +709,21 @@
     ];
 
     const EASTER_EGG = {
-      title: "恭喜集滿 Vol.1 全部 5 張閃卡！",
-      text: "謝謝妳陪我走過這麼多好玩的地方、拍下這麼多可愛的照片。\n\n這只是第 1 彈紀念卡包，\n未來還有好多旅程等著我們一起收集，\n敬請期待 Vol.2 喔！💖"
+      title: "3 週年快樂！集滿 Vol.1 全部閃卡 ✨",
+      text: "不知不覺我們已經一起走過了整整三年！\n謝謝妳一直陪在我身邊，一起吃好多美食、去好多好玩的地方。\n\n這只是第 1 彈紀念卡包，\n未來的第 4 年、第 5 年，我們還要一起收集更多回憶喔！💖",
+      voucherName: "🎁 3 週年專屬任性兌換券",
+      voucherDesc: "憑此券可指定一頓大餐或實現一個小願望（點擊蓋章領取！）"
     };
 
     // =================================================================
-    // 以下為互動特效程式（不需修改）
+    // 以下為互動特效程式（含粒子噴發、手機傾斜感應）
     // =================================================================
     let currentIndex = 0;
     let isFlipped = false;
     let isRevealed = false;
     let fromGallery = false;
+    let isDraggingCard = false;
+    let gyroEnabled = false;
 
     const gachaFlash = document.getElementById("gacha-flash");
     const lockStage = document.getElementById("lock-stage");
@@ -758,6 +757,13 @@
     const nextBtn = document.getElementById("next-btn");
     const galleryGrid = document.getElementById("gallery-grid");
     const easterModal = document.getElementById("easter-modal");
+    const voucherTicket = document.getElementById("voucher-ticket");
+
+    // 計算在一起天數
+    const startMs = new Date(START_DATE + "T00:00:00").getTime();
+    const diffDays = Math.max(1, Math.floor((Date.now() - startMs) / 86400000));
+    document.getElementById("days-counter").innerHTML =
+      `已經一起走過 <strong>${diffDays.toLocaleString()}</strong> 天，邁向第 4 年 💖`;
 
     // 產生背景星芒
     const sparklesBg = document.getElementById("sparkles-bg");
@@ -776,9 +782,123 @@
     document.getElementById("lock-hint").textContent = PASSCODE_HINT;
     document.getElementById("easter-title").textContent = EASTER_EGG.title;
     document.getElementById("easter-text").textContent = EASTER_EGG.text;
+    document.getElementById("voucher-name").textContent = EASTER_EGG.voucherName;
+    document.getElementById("voucher-desc").textContent = EASTER_EGG.voucherDesc;
+
+    // ==================== 粒子噴發系統（愛心＋金星＋彩帶） ====================
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchCelebration(count = 75) {
+      const symbols = ["💖", "✨", "⭐", "🌸", "💛"];
+      const colors = ["#ff85c0", "#fde047", "#c084fc", "#f472b6", "#ffffff"];
+      const originX = canvas.width / 2;
+      const originY = canvas.height * 0.45;
+
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 9 + 4;
+        const isEmoji = Math.random() < 0.45;
+        particles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          size: isEmoji ? (Math.random() * 14 + 12) : (Math.random() * 7 + 5),
+          color: colors[Math.floor(Math.random() * colors.length)],
+          symbol: symbols[Math.floor(Math.random() * symbols.length)],
+          isEmoji,
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10,
+          alpha: 1,
+          gravity: 0.22
+        });
+      }
+      if (!animId) animateParticles();
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0.02 && p.y < canvas.height + 40);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.985;
+        p.rotation += p.vRot;
+        p.alpha -= 0.011;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+
+        if (p.isEmoji) {
+          ctx.font = `${p.size}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(p.symbol, 0, 0);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        }
+        ctx.restore();
+      }
+
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(animateParticles);
+      } else {
+        animId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    // ==================== 手機傾斜感應（陀螺儀 3D 閃卡） ====================
+    async function enableGyro() {
+      if (gyroEnabled || !window.DeviceOrientationEvent) return;
+      try {
+        if (typeof DeviceOrientationEvent.requestPermission === "function") {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res !== "granted") return;
+        }
+        gyroEnabled = true;
+        window.addEventListener("deviceorientation", (e) => {
+          if (!isRevealed || isDraggingCard || revealStage.classList.contains("hidden")) return;
+          if (e.gamma === null || e.beta === null) return;
+
+          const normX = Math.max(-1, Math.min(1, e.gamma / 32));
+          const normY = Math.max(-1, Math.min(1, (e.beta - 45) / 32));
+          applyTiltFromNormalized((normX + 1) / 2, (normY + 1) / 2);
+        });
+      } catch (_) {}
+    }
+
+    function applyTiltFromNormalized(clampX, clampY) {
+      const rotateY = (clampX - 0.5) * 28 + (isFlipped ? 180 : 0);
+      const rotateX = (0.5 - clampY) * 24;
+
+      cardRotator.classList.remove("is-flipping");
+      cardRotator.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+      cardFront.style.setProperty("--holo-x", `${clampX * 100}%`);
+      cardFront.style.setProperty("--holo-y", `${clampY * 100}%`);
+      cardFront.style.setProperty("--glare-x", `${clampX * 100}%`);
+      cardFront.style.setProperty("--glare-y", `${clampY * 100}%`);
+    }
 
     // 通關密語驗證
     function checkPasscode() {
+      enableGyro();
       const val = passcodeInput.value.trim();
       if (val.toLowerCase() === PASSCODE.trim().toLowerCase()) {
         lockError.textContent = "";
@@ -799,6 +919,7 @@
 
     // 撕開卡包
     packBtn.addEventListener("click", () => {
+      enableGyro();
       packBtn.classList.add("opening");
       setTimeout(() => {
         packStage.classList.add("hidden");
@@ -820,7 +941,6 @@
       const card = CARDS[index];
       const isMur = card.rarity === "MUR";
 
-      // 預載卡面與背面資料
       cardImg.src = card.image;
       backRarity.textContent = card.rarity;
       backRarity.className = "back-rarity" + (isMur ? " mur" : "");
@@ -829,7 +949,6 @@
       backMeta.textContent = card.meta;
       backNote.textContent = card.note;
 
-      // 更新進度點
       progressBar.innerHTML = CARDS.map((_, i) => {
         const cls = i === index ? "active" : (i < index ? "done" : "");
         return `<div class="prog-dot ${cls}"></div>`;
@@ -843,7 +962,6 @@
         nextBtn.textContent = `抽下一張 (${index + 1}/${CARDS.length}) ➜`;
       }
 
-      // 卡片進場彈出動畫
       cardScene.classList.remove("card-enter");
       void cardScene.offsetWidth;
       cardScene.classList.add("card-enter");
@@ -855,11 +973,10 @@
         mysteryCover.classList.add("hidden");
         storyContent.classList.remove("hidden");
         cardControls.classList.remove("hidden");
-        cardHint.textContent = "👆 滑動卡片看 3D 閃卡反光・點擊翻面看回憶";
+        cardHint.textContent = "✨ 傾斜手機或滑動看 3D 反光・點擊翻面看回憶";
         cardRotator.classList.remove("is-flipping");
         cardRotator.style.transform = "rotateX(0deg) rotateY(0deg)";
       } else {
-        // 蓋牌狀態（從神秘卡背開始）
         isRevealed = false;
         isFlipped = true;
         mysteryCover.classList.remove("hidden");
@@ -878,13 +995,11 @@
           cardHint.textContent = "✨ 點擊卡背翻開，看看抽到哪一張 ✨";
         }
 
-        // 先無動畫轉到 180 度（顯示神秘卡背）
         cardRotator.classList.remove("is-flipping");
         cardRotator.style.transform = "rotateY(180deg)";
       }
     }
 
-    // 點擊神秘卡背 -> 閃光翻開揭曉
     function revealMysteryCard() {
       const card = CARDS[currentIndex];
       const isMur = card.rarity === "MUR";
@@ -892,11 +1007,12 @@
       isFlipped = false;
 
       triggerFlash(isMur);
+      if (isMur) launchCelebration(90); // 出金大獎噴發愛心彩帶！
+
       cardRotator.classList.add("is-flipping");
       cardRotator.style.transform = "rotateX(0deg) rotateY(0deg)";
-      cardHint.textContent = "👆 滑動卡片看 3D 閃卡反光・點擊翻面看回憶";
+      cardHint.textContent = "✨ 傾斜手機或滑動看 3D 反光・點擊翻面看回憶";
 
-      // 等翻過 90 度後，把背面換成「回憶故事」並顯示操作按鈕
       setTimeout(() => {
         cardBack.classList.remove("mystery-gold");
         mysteryCover.classList.add("hidden");
@@ -918,23 +1034,11 @@
 
     let pointerDownPos = null;
     function updateTilt(clientX, clientY) {
-      if (!isRevealed) return; // 蓋牌時先不傾斜，專心等點擊翻牌
+      if (!isRevealed) return;
       const rect = cardScene.getBoundingClientRect();
-      const x = (clientX - rect.left) / rect.width;
-      const y = (clientY - rect.top) / rect.height;
-      const clampX = Math.max(0, Math.min(1, x));
-      const clampY = Math.max(0, Math.min(1, y));
-
-      const rotateY = (clampX - 0.5) * 28 + (isFlipped ? 180 : 0);
-      const rotateX = (0.5 - clampY) * 24;
-
-      cardRotator.classList.remove("is-flipping");
-      cardRotator.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-
-      cardFront.style.setProperty("--holo-x", `${clampX * 100}%`);
-      cardFront.style.setProperty("--holo-y", `${clampY * 100}%`);
-      cardFront.style.setProperty("--glare-x", `${clampX * 100}%`);
-      cardFront.style.setProperty("--glare-y", `${clampY * 100}%`);
+      const clampX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const clampY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+      applyTiltFromNormalized(clampX, clampY);
     }
 
     function resetTilt() {
@@ -944,6 +1048,7 @@
     }
 
     cardScene.addEventListener("pointerdown", (e) => {
+      isDraggingCard = true;
       pointerDownPos = { x: e.clientX, y: e.clientY };
     });
     cardScene.addEventListener("pointermove", (e) => {
@@ -957,10 +1062,12 @@
         if (dist < 12) toggleFlip();
       }
       pointerDownPos = null;
+      isDraggingCard = false;
       resetTilt();
     });
     cardScene.addEventListener("pointerleave", () => {
       pointerDownPos = null;
+      isDraggingCard = false;
       resetTilt();
     });
 
@@ -995,8 +1102,16 @@
       });
     }
 
+    // 彩蛋與兌換券互動
     document.getElementById("easter-btn").addEventListener("click", () => {
       easterModal.classList.remove("hidden");
+      launchCelebration(70);
+    });
+    voucherTicket.addEventListener("click", () => {
+      if (!voucherTicket.classList.contains("claimed")) {
+        voucherTicket.classList.add("claimed");
+        launchCelebration(85);
+      }
     });
     document.getElementById("close-modal-btn").addEventListener("click", () => {
       easterModal.classList.add("hidden");
