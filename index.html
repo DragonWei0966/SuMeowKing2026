@@ -102,6 +102,74 @@
 
     .hidden { display: none !important; }
 
+    /* ==================== 階段零：通關密語 ==================== */
+    #lock-stage {
+      width: 100%;
+      max-width: 360px;
+      animation: fadeIn 0.6s ease;
+    }
+    .lock-card {
+      background: var(--glass);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 32px 24px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 45px rgba(20, 5, 35, 0.45);
+    }
+    .lock-card.shake {
+      animation: shakeErr 0.4s ease;
+    }
+    @keyframes shakeErr {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .lock-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 12px rgba(255, 180, 230, 0.55));
+    }
+    .lock-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffe6f5;
+      margin-bottom: 6px;
+    }
+    .lock-hint {
+      font-size: 13px;
+      color: #e9c6ff;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .lock-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 210, 245, 0.5);
+      background: rgba(35, 12, 52, 0.55);
+      color: #fff;
+      font-size: 16px;
+      text-align: center;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      margin-bottom: 14px;
+    }
+    .lock-input::placeholder { color: rgba(255, 220, 245, 0.45); }
+    .lock-input:focus {
+      border-color: #ff9ed2;
+      box-shadow: 0 0 16px rgba(255, 133, 192, 0.45);
+    }
+    .lock-error {
+      min-height: 20px;
+      font-size: 13px;
+      color: #ffb3c6;
+      margin-bottom: 10px;
+    }
+
     /* ==================== 階段一：卡包 ==================== */
     #pack-stage {
       display: flex;
@@ -146,7 +214,6 @@
       padding: 24px;
       text-align: center;
     }
-    /* 卡包上方與下方鋸齒封口 */
     .pack-body::before, .pack-body::after {
       content: "";
       position: absolute;
@@ -157,7 +224,6 @@
     .pack-body::before { top: 0; border-bottom: 2px dashed rgba(255,255,255,0.65); }
     .pack-body::after { bottom: 0; border-top: 1px solid rgba(255,255,255,0.4); }
 
-    /* 卡包雷射反光條 */
     .pack-shine {
       position: absolute;
       inset: -50%;
@@ -238,7 +304,6 @@
     }
     .prog-dot.done { background: #ff9ed2; }
 
-    /* 3D 卡片容器 */
     .card-scene {
       width: min(82vw, 310px);
       aspect-ratio: 63 / 88;
@@ -269,7 +334,6 @@
       box-shadow: 0 0 28px rgba(255, 224, 130, 0.75), 0 18px 42px rgba(20, 5, 35, 0.6), 0 0 0 3px #ffe082;
     }
 
-    /* 正面卡圖 + 全息閃卡層 */
     .card-front {
       background: #231130;
     }
@@ -311,7 +375,6 @@
       mix-blend-mode: overlay;
     }
 
-    /* 背面回憶 */
     .card-back {
       transform: rotateY(180deg);
       background: linear-gradient(155deg, #3c1752 0%, #5c246e 50%, #3a184d 100%);
@@ -372,7 +435,6 @@
       color: rgba(255, 215, 245, 0.65);
     }
 
-    /* 操作按鈕區 */
     .controls {
       display: flex;
       gap: 12px;
@@ -390,6 +452,7 @@
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
     .btn-glass {
@@ -509,8 +572,20 @@
   </header>
 
   <main>
+    <!-- 階段零：通關密語 -->
+    <section id="lock-stage">
+      <div class="lock-card" id="lock-card">
+        <div class="lock-icon">🔐</div>
+        <div class="lock-title">請輸入通關密語</div>
+        <div class="lock-hint" id="lock-hint"></div>
+        <input type="text" class="lock-input" id="passcode-input" placeholder="輸入密語解鎖..." autocomplete="off" />
+        <div class="lock-error" id="lock-error"></div>
+        <button class="btn btn-primary" id="unlock-btn" style="width: 100%;">✨ 解鎖專屬卡包 ✨</button>
+      </div>
+    </section>
+
     <!-- 階段一：卡包 -->
-    <section id="pack-stage">
+    <section id="pack-stage" class="hidden">
       <div class="pack-wrapper" id="pack-btn">
         <div class="pack-body">
           <div class="pack-shine"></div>
@@ -577,7 +652,13 @@
 
   <script>
     // =================================================================
-    // ★ 這裡可以自由修改你的卡片資料（圖片路徑、順序、日期、回憶小語）
+    // ★ 通關密語設定（請在這裡改成你們的專屬密語與提示）
+    // =================================================================
+    const PASSCODE = "88-1";
+    const PASSCODE_HINT = "提示：只有我們知道的專屬通關密語 💜";
+
+    // =================================================================
+    // ★ 這裡可以自由修改你的卡片資料（第 3、4 張已對調完成）
     // =================================================================
     const CARDS = [
       {
@@ -596,22 +677,22 @@
       },
       {
         image: "images/sumeowking03.webp",
-        title: "棒球貓貓老大 & 王牌超派阿龍",
-        rarity: "CSR",
-        meta: "2026 • 最佳雙人搭檔",
-        note: "不管是球場上還是生活裡，\n我們永遠都是默契滿分的王牌組合 ⚾🔥"
-      },
-      {
-        image: "images/sumeowking04.webp",
         title: "超Q貓貓大王 & 大嘴超派阿龍",
         rarity: "CSR",
         meta: "2026 • 旅途中的搞怪日常",
         note: "喜歡跟妳在一起可以完全做自己，\n連搭車隨手拍都能笑得這麼開心 💜"
       },
       {
+        image: "images/sumeowking04.webp",
+        title: "棒球貓貓老大 & 王牌超派阿龍",
+        rarity: "CSR",
+        meta: "2026 • 最佳雙人搭檔",
+        note: "不管是球場上還是生活裡，\n我們永遠都是默契滿分的王牌組合 ⚾🔥"
+      },
+      {
         image: "images/sumeowking05.webp",
         title: "三麗鷗貓貓大王",
-        rarity: "MUR", // 設定為 MUR 會有專屬金光邊框特效！
+        rarity: "MUR",
         meta: "2026 • 夢幻彩虹樂園大獎",
         note: "壓軸大獎！跟庫洛米還有漢頓一起，\n祝我們的每一天都像在樂園一樣夢幻閃耀 👑✨"
       }
@@ -628,6 +709,12 @@
     let currentIndex = 0;
     let isFlipped = false;
     let fromGallery = false;
+
+    const lockStage = document.getElementById("lock-stage");
+    const lockCard = document.getElementById("lock-card");
+    const passcodeInput = document.getElementById("passcode-input");
+    const lockError = document.getElementById("lock-error");
+    const unlockBtn = document.getElementById("unlock-btn");
 
     const packStage = document.getElementById("pack-stage");
     const revealStage = document.getElementById("reveal-stage");
@@ -661,9 +748,30 @@
       sparklesBg.appendChild(dot);
     }
 
-    // 填入彩蛋文字
+    // 初始化提示與彩蛋
+    document.getElementById("lock-hint").textContent = PASSCODE_HINT;
     document.getElementById("easter-title").textContent = EASTER_EGG.title;
     document.getElementById("easter-text").textContent = EASTER_EGG.text;
+
+    // 通關密語驗證
+    function checkPasscode() {
+      const val = passcodeInput.value.trim();
+      if (val.toLowerCase() === PASSCODE.trim().toLowerCase()) {
+        lockError.textContent = "";
+        lockStage.classList.add("hidden");
+        packStage.classList.remove("hidden");
+      } else {
+        lockError.textContent = "密語不對喔，再想一下下 🙈";
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+        passcodeInput.focus();
+      }
+    }
+    unlockBtn.addEventListener("click", checkPasscode);
+    passcodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkPasscode();
+    });
 
     // 撕開卡包
     packBtn.addEventListener("click", () => {
@@ -692,7 +800,6 @@
       backMeta.textContent = card.meta;
       backNote.textContent = card.note;
 
-      // 更新進度點
       progressBar.innerHTML = CARDS.map((_, i) => {
         const cls = i === index ? "active" : (i < index ? "done" : "");
         return `<div class="prog-dot ${cls}"></div>`;
@@ -707,7 +814,6 @@
       }
     }
 
-    // 翻面功能
     function toggleFlip() {
       isFlipped = !isFlipped;
       cardRotator.classList.add("is-flipping");
@@ -715,7 +821,6 @@
     }
     flipBtn.addEventListener("click", toggleFlip);
 
-    // 3D 傾斜與全息反光（支援滑鼠 + 手機觸控）
     let pointerDownPos = null;
     function updateTilt(clientX, clientY) {
       const rect = cardScene.getBoundingClientRect();
@@ -752,7 +857,7 @@
     cardScene.addEventListener("pointerup", (e) => {
       if (pointerDownPos) {
         const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-        if (dist < 10) toggleFlip(); // 輕點即翻面
+        if (dist < 10) toggleFlip();
       }
       pointerDownPos = null;
       resetTilt();
@@ -762,7 +867,6 @@
       resetTilt();
     });
 
-    // 下一張 / 進入圖鑑
     nextBtn.addEventListener("click", () => {
       if (fromGallery || currentIndex === CARDS.length - 1) {
         openGallery();
@@ -794,7 +898,6 @@
       });
     }
 
-    // 彩蛋與重玩
     document.getElementById("easter-btn").addEventListener("click", () => {
       easterModal.classList.remove("hidden");
     });
