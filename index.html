@@ -59,6 +59,33 @@
       100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
     }
 
+    /* 手遊翻牌閃光層 */
+    .gacha-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,170,230,0.6) 45%, transparent 80%);
+    }
+    .gacha-flash.flash-normal {
+      animation: gachaBurst 0.65s ease-out forwards;
+    }
+    .gacha-flash.flash-gold {
+      background: radial-gradient(circle, #fff 0%, rgba(255, 224, 110, 0.85) 40%, rgba(255, 133, 192, 0.4) 70%, transparent 90%);
+      animation: gachaBurstGold 0.9s ease-out forwards;
+    }
+    @keyframes gachaBurst {
+      0% { opacity: 0; transform: scale(0.7); }
+      20% { opacity: 0.9; transform: scale(1.05); }
+      100% { opacity: 0; transform: scale(1.3); }
+    }
+    @keyframes gachaBurstGold {
+      0% { opacity: 0; transform: scale(0.6); }
+      25% { opacity: 1; transform: scale(1.1); }
+      100% { opacity: 0; transform: scale(1.4); }
+    }
+
     /* 頂部標題 */
     header {
       position: relative;
@@ -117,9 +144,7 @@
       backdrop-filter: blur(14px);
       box-shadow: 0 20px 45px rgba(20, 5, 35, 0.45);
     }
-    .lock-card.shake {
-      animation: shakeErr 0.4s ease;
-    }
+    .lock-card.shake { animation: shakeErr 0.4s ease; }
     @keyframes shakeErr {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-8px); }
@@ -132,18 +157,8 @@
       margin-bottom: 10px;
       filter: drop-shadow(0 4px 12px rgba(255, 180, 230, 0.55));
     }
-    .lock-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #ffe6f5;
-      margin-bottom: 6px;
-    }
-    .lock-hint {
-      font-size: 13px;
-      color: #e9c6ff;
-      margin-bottom: 20px;
-      line-height: 1.5;
-    }
+    .lock-title { font-size: 20px; font-weight: 700; color: #ffe6f5; margin-bottom: 6px; }
+    .lock-hint { font-size: 13px; color: #e9c6ff; margin-bottom: 20px; line-height: 1.5; }
     .lock-input {
       width: 100%;
       padding: 13px 16px;
@@ -163,12 +178,7 @@
       border-color: #ff9ed2;
       box-shadow: 0 0 16px rgba(255, 133, 192, 0.45);
     }
-    .lock-error {
-      min-height: 20px;
-      font-size: 13px;
-      color: #ffb3c6;
-      margin-bottom: 10px;
-    }
+    .lock-error { min-height: 20px; font-size: 13px; color: #ffb3c6; margin-bottom: 10px; }
 
     /* ==================== 階段一：卡包 ==================== */
     #pack-stage {
@@ -187,9 +197,7 @@
       filter: drop-shadow(0 20px 35px rgba(255, 105, 180, 0.35));
     }
     .pack-wrapper:hover { transform: translateY(-6px) scale(1.02); }
-    .pack-wrapper.opening {
-      animation: packShake 0.55s ease forwards;
-    }
+    .pack-wrapper.opening { animation: packShake 0.55s ease forwards; }
     @keyframes packShake {
       0% { transform: scale(1) rotate(0); }
       20% { transform: scale(1.05) rotate(-4deg); }
@@ -236,11 +244,7 @@
       100% { transform: translateX(60%) rotate(15deg); }
     }
 
-    .pack-emblem {
-      font-size: 54px;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 4px 12px rgba(255,255,255,0.6));
-    }
+    .pack-emblem { font-size: 54px; margin-bottom: 10px; filter: drop-shadow(0 4px 12px rgba(255,255,255,0.6)); }
     .pack-title {
       font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
       font-size: 24px;
@@ -257,19 +261,9 @@
       background: rgba(255,255,255,0.25);
       border: 1px solid rgba(255,255,255,0.5);
     }
-    .pack-count {
-      position: absolute;
-      bottom: 34px;
-      font-size: 12px;
-      letter-spacing: 2px;
-      opacity: 0.9;
-    }
+    .pack-count { position: absolute; bottom: 34px; font-size: 12px; letter-spacing: 2px; opacity: 0.9; }
 
-    .hint-text {
-      font-size: 14px;
-      color: #f8d4f0;
-      animation: pulse 1.8s infinite;
-    }
+    .hint-text { font-size: 14px; color: #f8d4f0; animation: pulse 1.8s infinite; text-align: center; }
     @keyframes pulse {
       0%, 100% { opacity: 0.65; transform: translateY(0); }
       50% { opacity: 1; transform: translateY(-3px); }
@@ -284,18 +278,8 @@
       width: 100%;
       animation: fadeIn 0.5s ease;
     }
-    .progress-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .prog-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.25);
-      transition: all 0.3s ease;
-    }
+    .progress-bar { display: flex; gap: 8px; align-items: center; }
+    .prog-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: all 0.3s ease; }
     .prog-dot.active {
       width: 26px;
       border-radius: 999px;
@@ -311,6 +295,14 @@
       cursor: pointer;
       touch-action: none;
     }
+    .card-scene.card-enter {
+      animation: cardDropIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cardDropIn {
+      0% { opacity: 0; transform: translateY(28px) scale(0.86); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .card-rotator {
       width: 100%;
       height: 100%;
@@ -319,7 +311,7 @@
       transition: transform 0.15s ease-out;
     }
     .card-rotator.is-flipping {
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .card-face {
       position: absolute;
@@ -334,17 +326,8 @@
       box-shadow: 0 0 28px rgba(255, 224, 130, 0.75), 0 18px 42px rgba(20, 5, 35, 0.6), 0 0 0 3px #ffe082;
     }
 
-    .card-front {
-      background: #231130;
-    }
-    .card-front img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
+    .card-front { background: #231130; }
+    .card-front img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
     .holo-overlay {
       position: absolute;
       inset: 0;
@@ -375,10 +358,90 @@
       mix-blend-mode: overlay;
     }
 
+    /* 背面容器（包含：未翻開神秘卡背 + 翻開後的回憶故事） */
     .card-back {
       transform: rotateY(180deg);
       background: linear-gradient(155deg, #3c1752 0%, #5c246e 50%, #3a184d 100%);
       border: 2px solid rgba(255, 200, 240, 0.55);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 神秘卡背樣式 */
+    .mystery-cover {
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at center, #7b2d96 0%, #43175c 65%, #2a0d3d 100%);
+    }
+    .mystery-frame {
+      width: 100%;
+      height: 100%;
+      border: 2px solid rgba(255, 210, 245, 0.55);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .mystery-icon {
+      font-size: 58px;
+      animation: floatIcon 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 160, 225, 0.8));
+    }
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.06); }
+    }
+    .mystery-label {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffe4f6;
+    }
+    .mystery-tap {
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 220, 245, 0.45);
+      color: #fff;
+    }
+
+    /* MUR 壓軸大獎專屬「出金」神秘卡背 */
+    .card-back.mystery-gold {
+      border-color: #fde047;
+      box-shadow: 0 0 34px rgba(253, 224, 71, 0.8), 0 0 16px rgba(255, 133, 192, 0.7);
+      animation: goldPulse 1.6s ease-in-out infinite;
+    }
+    .card-back.mystery-gold .mystery-cover {
+      background: radial-gradient(circle at center, #a16207 0%, #581c87 60%, #2e1065 100%);
+    }
+    .card-back.mystery-gold .mystery-frame {
+      border-color: rgba(253, 224, 71, 0.85);
+    }
+    .card-back.mystery-gold .mystery-label {
+      color: #fef08a;
+      text-shadow: 0 0 14px rgba(253, 224, 71, 0.8);
+    }
+    @keyframes goldPulse {
+      0%, 100% { box-shadow: 0 0 22px rgba(253, 224, 71, 0.65), 0 18px 40px rgba(20, 5, 35, 0.6); }
+      50% { box-shadow: 0 0 42px rgba(253, 224, 71, 0.95), 0 18px 40px rgba(20, 5, 35, 0.6); }
+    }
+
+    /* 回憶故事背面 */
+    .story-content {
+      width: 100%;
+      height: 100%;
       padding: 24px 20px;
       display: flex;
       flex-direction: column;
@@ -397,28 +460,10 @@
       color: #fff;
       box-shadow: 0 2px 10px rgba(255, 133, 192, 0.45);
     }
-    .back-rarity.mur {
-      background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
-      color: #422006;
-    }
-    .back-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-top: 10px;
-      color: #ffe6f5;
-    }
-    .back-meta {
-      font-size: 13px;
-      color: #e4b8ff;
-      margin-top: 6px;
-    }
-    .back-divider {
-      width: 48px;
-      height: 2px;
-      background: rgba(255, 200, 240, 0.5);
-      margin: 14px auto;
-      border-radius: 2px;
-    }
+    .back-rarity.mur { background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b); color: #422006; }
+    .back-title { font-size: 20px; font-weight: 700; margin-top: 10px; color: #ffe6f5; }
+    .back-meta { font-size: 13px; color: #e4b8ff; margin-top: 6px; }
+    .back-divider { width: 48px; height: 2px; background: rgba(255, 200, 240, 0.5); margin: 14px auto; border-radius: 2px; }
     .back-note {
       font-size: 14.5px;
       line-height: 1.75;
@@ -429,18 +474,9 @@
       justify-content: center;
       white-space: pre-line;
     }
-    .back-footer {
-      font-size: 11px;
-      letter-spacing: 1px;
-      color: rgba(255, 215, 245, 0.65);
-    }
+    .back-footer { font-size: 11px; letter-spacing: 1px; color: rgba(255, 215, 245, 0.65); }
 
-    .controls {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; min-height: 44px; }
     .btn {
       border: none;
       border-radius: 999px;
@@ -455,12 +491,7 @@
       justify-content: center;
       gap: 6px;
     }
-    .btn-glass {
-      background: var(--glass);
-      color: #fff;
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(10px);
-    }
+    .btn-glass { background: var(--glass); color: #fff; border: 1px solid var(--glass-border); backdrop-filter: blur(10px); }
     .btn-glass:hover { background: rgba(255,255,255,0.24); }
     .btn-primary {
       background: linear-gradient(90deg, #ff7eb9, #c084fc);
@@ -475,14 +506,7 @@
     }
 
     /* ==================== 階段三：5 張圖鑑全覽 ==================== */
-    #gallery-stage {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      animation: fadeIn 0.6s ease;
-    }
+    #gallery-stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; animation: fadeIn 0.6s ease; }
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -500,28 +524,10 @@
       text-align: center;
       backdrop-filter: blur(8px);
     }
-    .mini-card:hover {
-      transform: translateY(-6px) scale(1.02);
-      box-shadow: 0 12px 26px rgba(255, 133, 192, 0.35);
-    }
-    .mini-card img {
-      width: 100%;
-      aspect-ratio: 63 / 88;
-      object-fit: cover;
-      border-radius: 11px;
-      display: block;
-    }
-    .mini-card-name {
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffe8f7;
-    }
-    .mini-card-rarity {
-      font-size: 11px;
-      color: #e4b8ff;
-      margin-top: 2px;
-    }
+    .mini-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 12px 26px rgba(255, 133, 192, 0.35); }
+    .mini-card img { width: 100%; aspect-ratio: 63 / 88; object-fit: cover; border-radius: 11px; display: block; }
+    .mini-card-name { margin-top: 8px; font-size: 13px; font-weight: 600; color: #ffe8f7; }
+    .mini-card-rarity { font-size: 11px; color: #e4b8ff; margin-top: 2px; }
 
     /* ==================== 彩蛋彈窗 ==================== */
     .modal-backdrop {
@@ -548,13 +554,7 @@
     }
     .modal-emoji { font-size: 46px; margin-bottom: 10px; }
     .modal-title { font-size: 21px; font-weight: 700; color: #ffe6f5; margin-bottom: 12px; }
-    .modal-text {
-      font-size: 15px;
-      line-height: 1.8;
-      color: #fff4fc;
-      white-space: pre-line;
-      margin-bottom: 22px;
-    }
+    .modal-text { font-size: 15px; line-height: 1.8; color: #fff4fc; white-space: pre-line; margin-bottom: 22px; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
@@ -565,6 +565,7 @@
 <body>
 
   <div class="sparkles-bg" id="sparkles-bg"></div>
+  <div class="gacha-flash" id="gacha-flash"></div>
 
   <header>
     <div class="badge-top">✦ SUMEOWKING 2026 VOL.1 ✦</div>
@@ -609,22 +610,36 @@
             <div class="holo-overlay"></div>
             <div class="glare-overlay"></div>
           </div>
-          <div class="card-face card-back">
-            <div>
-              <div class="back-rarity" id="back-rarity">AR</div>
-              <div class="back-title" id="back-title">卡片名稱</div>
-              <div class="back-meta" id="back-meta">2026 • 專屬回憶</div>
-              <div class="back-divider"></div>
+
+          <div class="card-face card-back" id="card-back">
+            <!-- 未揭曉時的神秘卡背 -->
+            <div class="mystery-cover" id="mystery-cover">
+              <div class="mystery-frame">
+                <div class="pack-shine"></div>
+                <div class="mystery-icon" id="mystery-icon">✨</div>
+                <div class="mystery-label" id="mystery-label">第 1 張閃卡</div>
+                <div class="mystery-tap">點擊翻開揭曉</div>
+              </div>
             </div>
-            <div class="back-note" id="back-note">回憶小語</div>
-            <div class="back-footer">Illus. 黃阿龍 2026 ✦ 點擊翻回正面</div>
+
+            <!-- 揭曉後的回憶故事背面 -->
+            <div class="story-content hidden" id="story-content">
+              <div>
+                <div class="back-rarity" id="back-rarity">AR</div>
+                <div class="back-title" id="back-title">卡片名稱</div>
+                <div class="back-meta" id="back-meta">2026 • 專屬回憶</div>
+                <div class="back-divider"></div>
+              </div>
+              <div class="back-note" id="back-note">回憶小語</div>
+              <div class="back-footer">Illus. 黃阿龍 2026 ✦ 點擊翻回正面</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="hint-text" style="font-size:13px;">👆 滑動卡片看 3D 閃卡反光・點擊翻面看回憶</div>
+      <div class="hint-text" id="card-hint" style="font-size:13px;">✨ 點擊神秘卡背翻開抽卡 ✨</div>
 
-      <div class="controls">
+      <div class="controls" id="card-controls">
         <button class="btn btn-glass" id="flip-btn">🔄 翻面看故事</button>
         <button class="btn btn-primary" id="next-btn">抽下一張 ➜</button>
       </div>
@@ -652,13 +667,13 @@
 
   <script>
     // =================================================================
-    // ★ 通關密語設定（請在這裡改成你們的專屬密語與提示）
+    // ★ 通關密語設定（支援數字、符號、英文或中文）
     // =================================================================
     const PASSCODE = "88-1";
     const PASSCODE_HINT = "提示：只有我們知道的專屬通關密語 💜";
 
     // =================================================================
-    // ★ 這裡可以自由修改你的卡片資料（第 3、4 張已對調完成）
+    // ★ 這裡可以自由修改你的卡片資料
     // =================================================================
     const CARDS = [
       {
@@ -708,8 +723,10 @@
     // =================================================================
     let currentIndex = 0;
     let isFlipped = false;
+    let isRevealed = false;
     let fromGallery = false;
 
+    const gachaFlash = document.getElementById("gacha-flash");
     const lockStage = document.getElementById("lock-stage");
     const lockCard = document.getElementById("lock-card");
     const passcodeInput = document.getElementById("passcode-input");
@@ -723,6 +740,14 @@
     const cardScene = document.getElementById("card-scene");
     const cardRotator = document.getElementById("card-rotator");
     const cardFront = document.getElementById("card-front");
+    const cardBack = document.getElementById("card-back");
+    const mysteryCover = document.getElementById("mystery-cover");
+    const mysteryIcon = document.getElementById("mystery-icon");
+    const mysteryLabel = document.getElementById("mystery-label");
+    const storyContent = document.getElementById("story-content");
+    const cardHint = document.getElementById("card-hint");
+    const cardControls = document.getElementById("card-controls");
+
     const cardImg = document.getElementById("card-img");
     const backRarity = document.getElementById("back-rarity");
     const backTitle = document.getElementById("back-title");
@@ -748,7 +773,6 @@
       sparklesBg.appendChild(dot);
     }
 
-    // 初始化提示與彩蛋
     document.getElementById("lock-hint").textContent = PASSCODE_HINT;
     document.getElementById("easter-title").textContent = EASTER_EGG.title;
     document.getElementById("easter-text").textContent = EASTER_EGG.text;
@@ -781,25 +805,31 @@
         packBtn.classList.remove("opening");
         fromGallery = false;
         currentIndex = 0;
-        showCard(0);
+        showCard(0, false);
         revealStage.classList.remove("hidden");
       }, 520);
     });
 
-    function showCard(index) {
-      const card = CARDS[index];
-      isFlipped = false;
-      cardRotator.classList.add("is-flipping");
-      cardRotator.style.transform = "rotateX(0deg) rotateY(0deg)";
+    function triggerFlash(isMur) {
+      gachaFlash.className = "gacha-flash";
+      void gachaFlash.offsetWidth;
+      gachaFlash.classList.add(isMur ? "flash-gold" : "flash-normal");
+    }
 
+    function showCard(index, skipMystery = false) {
+      const card = CARDS[index];
+      const isMur = card.rarity === "MUR";
+
+      // 預載卡面與背面資料
       cardImg.src = card.image;
       backRarity.textContent = card.rarity;
-      backRarity.className = "back-rarity" + (card.rarity === "MUR" ? " mur" : "");
-      cardFront.className = "card-face card-front" + (card.rarity === "MUR" ? " is-mur" : "");
+      backRarity.className = "back-rarity" + (isMur ? " mur" : "");
+      cardFront.className = "card-face card-front" + (isMur ? " is-mur" : "");
       backTitle.textContent = card.title;
       backMeta.textContent = card.meta;
       backNote.textContent = card.note;
 
+      // 更新進度點
       progressBar.innerHTML = CARDS.map((_, i) => {
         const cls = i === index ? "active" : (i < index ? "done" : "");
         return `<div class="prog-dot ${cls}"></div>`;
@@ -812,9 +842,74 @@
       } else {
         nextBtn.textContent = `抽下一張 (${index + 1}/${CARDS.length}) ➜`;
       }
+
+      // 卡片進場彈出動畫
+      cardScene.classList.remove("card-enter");
+      void cardScene.offsetWidth;
+      cardScene.classList.add("card-enter");
+
+      if (skipMystery) {
+        isRevealed = true;
+        isFlipped = false;
+        cardBack.classList.remove("mystery-gold");
+        mysteryCover.classList.add("hidden");
+        storyContent.classList.remove("hidden");
+        cardControls.classList.remove("hidden");
+        cardHint.textContent = "👆 滑動卡片看 3D 閃卡反光・點擊翻面看回憶";
+        cardRotator.classList.remove("is-flipping");
+        cardRotator.style.transform = "rotateX(0deg) rotateY(0deg)";
+      } else {
+        // 蓋牌狀態（從神秘卡背開始）
+        isRevealed = false;
+        isFlipped = true;
+        mysteryCover.classList.remove("hidden");
+        storyContent.classList.add("hidden");
+        cardControls.classList.add("hidden");
+
+        if (isMur) {
+          cardBack.classList.add("mystery-gold");
+          mysteryIcon.textContent = "👑";
+          mysteryLabel.textContent = "★ 壓軸金光大獎 ★";
+          cardHint.textContent = "✨ 哇！發出金光了！快點擊翻開壓軸大獎 ✨";
+        } else {
+          cardBack.classList.remove("mystery-gold");
+          mysteryIcon.textContent = "🎀";
+          mysteryLabel.textContent = `第 ${index + 1} 張限定閃卡`;
+          cardHint.textContent = "✨ 點擊卡背翻開，看看抽到哪一張 ✨";
+        }
+
+        // 先無動畫轉到 180 度（顯示神秘卡背）
+        cardRotator.classList.remove("is-flipping");
+        cardRotator.style.transform = "rotateY(180deg)";
+      }
+    }
+
+    // 點擊神秘卡背 -> 閃光翻開揭曉
+    function revealMysteryCard() {
+      const card = CARDS[currentIndex];
+      const isMur = card.rarity === "MUR";
+      isRevealed = true;
+      isFlipped = false;
+
+      triggerFlash(isMur);
+      cardRotator.classList.add("is-flipping");
+      cardRotator.style.transform = "rotateX(0deg) rotateY(0deg)";
+      cardHint.textContent = "👆 滑動卡片看 3D 閃卡反光・點擊翻面看回憶";
+
+      // 等翻過 90 度後，把背面換成「回憶故事」並顯示操作按鈕
+      setTimeout(() => {
+        cardBack.classList.remove("mystery-gold");
+        mysteryCover.classList.add("hidden");
+        storyContent.classList.remove("hidden");
+        cardControls.classList.remove("hidden");
+      }, 360);
     }
 
     function toggleFlip() {
+      if (!isRevealed) {
+        revealMysteryCard();
+        return;
+      }
       isFlipped = !isFlipped;
       cardRotator.classList.add("is-flipping");
       cardRotator.style.transform = isFlipped ? "rotateY(180deg)" : "rotateY(0deg)";
@@ -823,6 +918,7 @@
 
     let pointerDownPos = null;
     function updateTilt(clientX, clientY) {
+      if (!isRevealed) return; // 蓋牌時先不傾斜，專心等點擊翻牌
       const rect = cardScene.getBoundingClientRect();
       const x = (clientX - rect.left) / rect.width;
       const y = (clientY - rect.top) / rect.height;
@@ -842,6 +938,7 @@
     }
 
     function resetTilt() {
+      if (!isRevealed) return;
       cardRotator.classList.add("is-flipping");
       cardRotator.style.transform = isFlipped ? "rotateY(180deg)" : "rotateY(0deg)";
     }
@@ -857,7 +954,7 @@
     cardScene.addEventListener("pointerup", (e) => {
       if (pointerDownPos) {
         const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-        if (dist < 10) toggleFlip();
+        if (dist < 12) toggleFlip();
       }
       pointerDownPos = null;
       resetTilt();
@@ -872,7 +969,7 @@
         openGallery();
       } else {
         currentIndex++;
-        showCard(currentIndex);
+        showCard(currentIndex, false);
       }
     });
 
@@ -893,7 +990,7 @@
           currentIndex = Number(el.dataset.idx);
           galleryStage.classList.add("hidden");
           revealStage.classList.remove("hidden");
-          showCard(currentIndex);
+          showCard(currentIndex, true);
         });
       });
     }
