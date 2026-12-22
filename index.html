@@ -759,7 +759,7 @@
 
     // 計算在一起天數
     const startMs = new Date(START_DATE + "T00:00:00").getTime();
-    const diffDays = Math.max(1, Math.floor((Date.now() - startMs) / 86400000));
+    const diffDays = Math.max(1, Math.floor((Date.now() - startMs) / 86400000) + 1);
     document.getElementById("days-counter").innerHTML =
       `已經一起走過 <strong>${diffDays.toLocaleString()}</strong> 天，邁向第 4 年 💖`;
 
