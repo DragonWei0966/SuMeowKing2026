@@ -668,7 +668,7 @@
     // =================================================================
     const PASSCODE = "88-1";
     const PASSCODE_HINT = "提示：只有我們知道的專屬通關密語 💜";
-    const START_DATE = "2023-12-22"; // 在一起的日期（自動計算天數）
+    const START_DATE = "2023-12-22";
 
     const CARDS = [
       {
@@ -716,14 +716,12 @@
     };
 
     // =================================================================
-    // 以下為互動特效程式（含粒子噴發、手機傾斜感應）
+    // 以下為互動特效程式
     // =================================================================
     let currentIndex = 0;
     let isFlipped = false;
     let isRevealed = false;
     let fromGallery = false;
-    let isDraggingCard = false;
-    let gyroEnabled = false;
 
     const gachaFlash = document.getElementById("gacha-flash");
     const lockStage = document.getElementById("lock-stage");
@@ -863,42 +861,8 @@
       }
     }
 
-    // ==================== 手機傾斜感應（陀螺儀 3D 閃卡） ====================
-    async function enableGyro() {
-      if (gyroEnabled || !window.DeviceOrientationEvent) return;
-      try {
-        if (typeof DeviceOrientationEvent.requestPermission === "function") {
-          const res = await DeviceOrientationEvent.requestPermission();
-          if (res !== "granted") return;
-        }
-        gyroEnabled = true;
-        window.addEventListener("deviceorientation", (e) => {
-          if (!isRevealed || isDraggingCard || revealStage.classList.contains("hidden")) return;
-          if (e.gamma === null || e.beta === null) return;
-
-          const normX = Math.max(-1, Math.min(1, e.gamma / 32));
-          const normY = Math.max(-1, Math.min(1, (e.beta - 45) / 32));
-          applyTiltFromNormalized((normX + 1) / 2, (normY + 1) / 2);
-        });
-      } catch (_) {}
-    }
-
-    function applyTiltFromNormalized(clampX, clampY) {
-      const rotateY = (clampX - 0.5) * 28 + (isFlipped ? 180 : 0);
-      const rotateX = (0.5 - clampY) * 24;
-
-      cardRotator.classList.remove("is-flipping");
-      cardRotator.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-
-      cardFront.style.setProperty("--holo-x", `${clampX * 100}%`);
-      cardFront.style.setProperty("--holo-y", `${clampY * 100}%`);
-      cardFront.style.setProperty("--glare-x", `${clampX * 100}%`);
-      cardFront.style.setProperty("--glare-y", `${clampY * 100}%`);
-    }
-
     // 通關密語驗證
     function checkPasscode() {
-      enableGyro();
       const val = passcodeInput.value.trim();
       if (val.toLowerCase() === PASSCODE.trim().toLowerCase()) {
         lockError.textContent = "";
@@ -919,7 +883,6 @@
 
     // 撕開卡包
     packBtn.addEventListener("click", () => {
-      enableGyro();
       packBtn.classList.add("opening");
       setTimeout(() => {
         packStage.classList.add("hidden");
@@ -973,7 +936,7 @@
         mysteryCover.classList.add("hidden");
         storyContent.classList.remove("hidden");
         cardControls.classList.remove("hidden");
-        cardHint.textContent = "✨ 傾斜手機或滑動看 3D 反光・點擊翻面看回憶";
+        cardHint.textContent = "👆 滑動卡片看 3D 閃卡反光・點擊翻面看回憶";
         cardRotator.classList.remove("is-flipping");
         cardRotator.style.transform = "rotateX(0deg) rotateY(0deg)";
       } else {
@@ -1007,11 +970,11 @@
       isFlipped = false;
 
       triggerFlash(isMur);
-      if (isMur) launchCelebration(90); // 出金大獎噴發愛心彩帶！
+      if (isMur) launchCelebration(90);
 
       cardRotator.classList.add("is-flipping");
       cardRotator.style.transform = "rotateX(0deg) rotateY(0deg)";
-      cardHint.textContent = "✨ 傾斜手機或滑動看 3D 反光・點擊翻面看回憶";
+      cardHint.textContent = "👆 滑動卡片看 3D 閃卡反光・點擊翻面看回憶";
 
       setTimeout(() => {
         cardBack.classList.remove("mystery-gold");
@@ -1038,7 +1001,17 @@
       const rect = cardScene.getBoundingClientRect();
       const clampX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const clampY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-      applyTiltFromNormalized(clampX, clampY);
+
+      const rotateY = (clampX - 0.5) * 28 + (isFlipped ? 180 : 0);
+      const rotateX = (0.5 - clampY) * 24;
+
+      cardRotator.classList.remove("is-flipping");
+      cardRotator.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+      cardFront.style.setProperty("--holo-x", `${clampX * 100}%`);
+      cardFront.style.setProperty("--holo-y", `${clampY * 100}%`);
+      cardFront.style.setProperty("--glare-x", `${clampX * 100}%`);
+      cardFront.style.setProperty("--glare-y", `${clampY * 100}%`);
     }
 
     function resetTilt() {
@@ -1048,7 +1021,6 @@
     }
 
     cardScene.addEventListener("pointerdown", (e) => {
-      isDraggingCard = true;
       pointerDownPos = { x: e.clientX, y: e.clientY };
     });
     cardScene.addEventListener("pointermove", (e) => {
@@ -1062,12 +1034,10 @@
         if (dist < 12) toggleFlip();
       }
       pointerDownPos = null;
-      isDraggingCard = false;
       resetTilt();
     });
     cardScene.addEventListener("pointerleave", () => {
       pointerDownPos = null;
-      isDraggingCard = false;
       resetTilt();
     });
 
