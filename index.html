@@ -59,7 +59,7 @@
       100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
     }
 
-    /* 彩帶與愛心粒子畫布 */
+    /* 彩帶、愛心與撕包火花畫布 */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -69,7 +69,7 @@
       z-index: 150;
     }
 
-    /* 手遊翻牌閃光層 */
+    /* 閃光爆發層 */
     .gacha-flash {
       position: fixed;
       inset: 0;
@@ -99,7 +99,7 @@
       position: relative;
       z-index: 10;
       text-align: center;
-      padding: 20px 16px 8px;
+      padding: 18px 16px 6px;
     }
     .badge-top {
       display: inline-block;
@@ -123,16 +123,8 @@
       -webkit-text-fill-color: transparent;
       text-shadow: 0 2px 18px rgba(255, 133, 192, 0.35);
     }
-    .days-counter {
-      margin-top: 6px;
-      font-size: 13px;
-      color: #f3d1ff;
-      letter-spacing: 0.5px;
-    }
-    .days-counter strong {
-      color: #fef08a;
-      font-weight: 700;
-    }
+    .days-counter { margin-top: 6px; font-size: 13px; color: #f3d1ff; letter-spacing: 0.5px; }
+    .days-counter strong { color: #fef08a; font-weight: 700; }
 
     main {
       position: relative;
@@ -144,10 +136,59 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px 16px 32px;
+      padding: 10px 14px 28px;
     }
 
     .hidden { display: none !important; }
+
+    .hint-text { font-size: 14px; color: #f8d4f0; animation: pulse 1.8s infinite; text-align: center; }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.68; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; min-height: 44px; }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-glass { background: var(--glass); color: #fff; border: 1px solid var(--glass-border); backdrop-filter: blur(10px); }
+    .btn-glass:hover { background: rgba(255,255,255,0.24); }
+    .btn-primary { background: linear-gradient(90deg, #ff7eb9, #c084fc); color: #fff; box-shadow: 0 6px 20px rgba(255, 126, 185, 0.45); }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-gold { background: linear-gradient(90deg, #fbbf24, #f472b6); color: #fff; box-shadow: 0 6px 22px rgba(251, 191, 36, 0.45); }
+
+    /* 通用卡包視覺元件 */
+    .pack-shine {
+      position: absolute;
+      inset: -50%;
+      background: linear-gradient(120deg, transparent 32%, rgba(255,255,255,0.42) 48%, rgba(255,230,252,0.58) 52%, transparent 68%);
+      animation: sweep 3.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+    @keyframes sweep {
+      0% { transform: translateX(-65%) rotate(15deg); }
+      100% { transform: translateX(65%) rotate(15deg); }
+    }
+    .pack-crimp {
+      position: absolute;
+      left: 0; right: 0;
+      height: 18px;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.32) 0 5px, rgba(255,255,255,0.08) 5px 10px);
+      pointer-events: none;
+    }
+    .pack-crimp.top { top: 0; border-bottom: 1px solid rgba(255,255,255,0.35); }
+    .pack-crimp.bottom { bottom: 0; border-top: 1px solid rgba(255,255,255,0.35); }
 
     /* ==================== 階段零：通關密語 ==================== */
     #lock-stage { width: 100%; max-width: 360px; animation: fadeIn 0.6s ease; }
@@ -189,62 +230,277 @@
     .lock-input:focus { border-color: #ff9ed2; box-shadow: 0 0 16px rgba(255, 133, 192, 0.45); }
     .lock-error { min-height: 20px; font-size: 13px; color: #ffb3c6; margin-bottom: 10px; }
 
-    /* ==================== 階段一：卡包 ==================== */
-    #pack-stage { display: flex; flex-direction: column; align-items: center; gap: 22px; animation: fadeIn 0.6s ease; }
-    .pack-wrapper {
+    /* ==================== 階段一：多包卡包輪盤選擇 ==================== */
+    #pack-select-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: fadeIn 0.55s ease;
+    }
+    .carousel-viewport {
       position: relative;
-      width: 264px;
-      height: 405px;
-      cursor: pointer;
-      transition: transform 0.3s ease;
-      filter: drop-shadow(0 20px 35px rgba(255, 105, 180, 0.38));
+      width: 100%;
+      max-width: 780px;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
     }
-    .pack-wrapper:hover { transform: translateY(-6px) scale(1.02); }
-    .pack-wrapper.opening { animation: packShake 0.55s ease forwards; }
-    @keyframes packShake {
-      0% { transform: scale(1) rotate(0); }
-      20% { transform: scale(1.05) rotate(-4deg); }
-      40% { transform: scale(1.08) rotate(4deg); }
-      60% { transform: scale(1.12) rotate(-3deg); }
-      85% { transform: scale(1.18); filter: brightness(1.8) drop-shadow(0 0 40px #fff); opacity: 1; }
-      100% { transform: scale(1.4); opacity: 0; }
-    }
-
-    .pack-body {
+    .carousel-viewport:active { cursor: grabbing; }
+    .carousel-track {
+      position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #ff9ed2 0%, #c084fc 48%, #7e3af2 100%);
-      border: 2px solid rgba(253, 224, 71, 0.75);
-      position: relative;
+    }
+    .wheel-pack {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 196px;
+      height: 304px;
+      margin-left: -98px;
+      margin-top: -152px;
+      border-radius: 16px;
+      border: 2px solid rgba(253, 224, 71, 0.72);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
       text-align: center;
+      padding: 18px 14px;
+      box-shadow: 0 18px 34px rgba(18, 4, 30, 0.55);
+      will-change: transform, opacity;
+      cursor: pointer;
     }
-    .pack-body::before, .pack-body::after {
-      content: "";
+    .wheel-pack.is-center {
+      box-shadow: 0 0 32px rgba(255, 190, 235, 0.55), 0 0 14px rgba(253, 224, 71, 0.5), 0 22px 42px rgba(18, 4, 30, 0.65);
+    }
+    .wheel-pack-code {
       position: absolute;
-      left: 0; right: 0;
-      height: 22px;
-      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0 6px, rgba(255,255,255,0.08) 6px 12px);
+      top: 26px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.24);
+      border: 1px solid rgba(255,255,255,0.45);
+      color: #fff6d1;
     }
-    .pack-body::before { top: 0; border-bottom: 2px dashed rgba(255,255,255,0.65); }
-    .pack-body::after { bottom: 0; border-top: 1px solid rgba(255,255,255,0.4); }
+    .wheel-pack-emblem {
+      font-size: 46px;
+      margin-top: 8px;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 4px 12px rgba(255,255,255,0.6));
+    }
+    .wheel-pack-title {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(60, 15, 80, 0.55);
+    }
+    .wheel-pack-sub {
+      margin-top: 6px;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.42);
+    }
+    .wheel-pack-footer {
+      position: absolute;
+      bottom: 26px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      opacity: 0.92;
+    }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 120;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 220, 245, 0.5);
+      background: rgba(45, 16, 65, 0.65);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .carousel-arrow:hover { background: rgba(255, 133, 192, 0.45); transform: translateY(-50%) scale(1.08); }
+    .carousel-arrow.left { left: 6px; }
+    .carousel-arrow.right { right: 6px; }
 
-    .pack-shine {
-      position: absolute;
-      inset: -50%;
-      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.45) 48%, rgba(255,220,250,0.6) 52%, transparent 70%);
-      animation: sweep 3.2s infinite ease-in-out;
-      pointer-events: none;
+    /* ==================== 階段二：撕開卡包＋滑出卡片 ==================== */
+    #rip-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      animation: fadeIn 0.45s ease;
     }
-    @keyframes sweep {
-      0% { transform: translateX(-60%) rotate(15deg); }
-      100% { transform: translateX(60%) rotate(15deg); }
+    .rip-pack-box {
+      position: relative;
+      width: 268px;
+      height: 416px;
+      filter: drop-shadow(0 22px 42px rgba(255, 110, 190, 0.4));
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .rip-pack-box.shaking {
+      animation: microShake 0.14s infinite;
+    }
+    @keyframes microShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-1.5px, 1px); }
+      50% { transform: translate(1.5px, -1px); }
+      75% { transform: translate(-1px, -1px); }
+    }
+
+    /* 包裝內部深色背板（讓卡片像真的從袋子裡抽出來） */
+    .rip-inner-pouch {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      top: 70px;
+      bottom: 4px;
+      border-radius: 0 0 16px 16px;
+      background: linear-gradient(180deg, #1a0726 0%, #3b124f 60%, #240933 100%);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .rip-pack-box.is-tearing .rip-inner-pouch,
+    .rip-pack-box.is-ripped .rip-inner-pouch { opacity: 1; }
+
+    /* 從袋口滑出來的 5 張卡片疊影 */
+    .rip-cards-peek {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 84px;
+      height: 312px;
+      z-index: 2;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      opacity: 0;
+    }
+    .rip-pack-box.is-tearing .rip-cards-peek { opacity: 0.7; }
+    .rip-pack-box.is-ripped .rip-cards-peek {
+      opacity: 1;
+      transform: translateY(-92px) scale(1.04);
+    }
+    .peek-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 220, 245, 0.72);
+      background: linear-gradient(155deg, #6d28d9 0%, #a21caf 55%, #4a044e 100%);
+      box-shadow: 0 0 22px rgba(253, 224, 71, 0.45);
+    }
+    .peek-card:nth-child(1) { transform: translateY(-10px) rotate(-2deg); border-color: #fde047; }
+    .peek-card:nth-child(2) { transform: translateY(-5px) rotate(1.5deg); }
+    .peek-card:nth-child(3) {
+      transform: translateY(0);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 22px;
+      font-size: 22px;
+      color: #fef08a;
+      background: radial-gradient(circle at top, #9333ea 0%, #4c1d95 60%, #2e1065 100%);
+    }
+
+    /* 封口撕開時透出的耀眼內部光縫 */
+    .rip-glow-core {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52px;
+      height: 36px;
+      z-index: 5;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.98) 0%, rgba(254, 240, 138, 0.85) 36%, rgba(255, 133, 192, 0.5) 68%, transparent 100%);
+      opacity: 0;
+      transform: scaleY(0.25);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    /* 頂部可撕開的封條（與下半部共用連續漸層） */
+    .rip-top-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 68px;
+      border-radius: 18px 18px 0 0;
+      border: 2px solid rgba(253, 224, 71, 0.78);
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.82);
+      overflow: hidden;
+      z-index: 6;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10px;
+      transform-origin: right bottom;
+      background-size: 268px 416px;
+      background-position: 0 0;
+    }
+    .rip-top-flap.snap-back { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .rip-top-flap.fly-off {
+      transition: transform 0.7s cubic-bezier(0.35, 0, 0.65, 1), opacity 0.65s ease;
+      transform: translate(190px, -170px) rotate(34deg) scale(0.9) !important;
+      opacity: 0;
+    }
+    .rip-flap-code {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #fff6cf;
+      text-shadow: 0 1px 6px rgba(60, 15, 80, 0.65);
+    }
+
+    /* 下半部卡包主體 */
+    .rip-body {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 68px;
+      bottom: 0;
+      border-radius: 0 0 18px 18px;
+      border: 2px solid rgba(253, 224, 71, 0.78);
+      border-top: none;
+      overflow: hidden;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 22px 34px;
+      text-align: center;
+      background-size: 268px 416px;
+      background-position: 0 -68px;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    .rip-pack-box.is-ripped .rip-body {
+      transform: translateY(36px);
     }
 
     .pack-anniv {
@@ -255,17 +511,17 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
       color: #422006;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 2px 10px rgba(253, 224, 71, 0.5);
     }
-    .pack-emblem { font-size: 52px; margin-bottom: 10px; filter: drop-shadow(0 4px 12px rgba(255,255,255,0.6)); }
+    .pack-emblem { font-size: 56px; margin-bottom: 10px; filter: drop-shadow(0 4px 12px rgba(255,255,255,0.65)); }
     .pack-title {
       font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
       font-size: 24px;
       font-weight: 700;
       letter-spacing: 1px;
       color: #fff;
-      text-shadow: 0 2px 10px rgba(90, 20, 110, 0.5);
+      text-shadow: 0 2px 10px rgba(90, 20, 110, 0.55);
     }
     .pack-sub {
       margin-top: 8px;
@@ -275,15 +531,70 @@
       background: rgba(255,255,255,0.25);
       border: 1px solid rgba(255,255,255,0.5);
     }
-    .pack-count { position: absolute; bottom: 34px; font-size: 12px; letter-spacing: 2px; opacity: 0.92; }
+    .pack-count { position: absolute; bottom: 30px; font-size: 12px; letter-spacing: 2px; opacity: 0.92; }
 
-    .hint-text { font-size: 14px; color: #f8d4f0; animation: pulse 1.8s infinite; text-align: center; }
-    @keyframes pulse {
-      0%, 100% { opacity: 0.65; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(-3px); }
+    /* 互動式向右撕開軌道 */
+    .rip-track {
+      position: absolute;
+      left: -14px;
+      right: -14px;
+      top: 18px;
+      height: 100px;
+      z-index: 12;
+      touch-action: none;
+      cursor: grab;
+      display: flex;
+      align-items: center;
+    }
+    .rip-track:active { cursor: grabbing; }
+    .rip-line-bg {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 50%;
+      height: 4px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      overflow: hidden;
+    }
+    .rip-progress-line {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fff, #fef08a, #ff85c0);
+      box-shadow: 0 0 12px #fff;
+    }
+    .rip-progress-line.snap-back { transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .rip-handle {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff, #fef08a);
+      color: #6b21a8;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 700;
+      box-shadow: 0 0 18px rgba(254, 240, 138, 0.9), 0 4px 12px rgba(30, 5, 45, 0.45);
+      animation: handleNudge 1.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .rip-handle.dragging { animation: none; transform: translateY(-50%) scale(1.12); }
+    .rip-handle.snap-back { transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes handleNudge {
+      0%, 100% { transform: translate(0, -50%); }
+      50% { transform: translate(8px, -50%); }
     }
 
-    /* ==================== 階段二：單張抽卡 3D 檢視 ==================== */
+    /* ==================== 階段三：單張抽卡 3D 檢視（含疊牌層） ==================== */
     #reveal-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; animation: fadeIn 0.5s ease; }
     .progress-bar { display: flex; gap: 8px; align-items: center; }
     .prog-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: all 0.3s ease; }
@@ -295,16 +606,39 @@
     }
     .prog-dot.done { background: #ff9ed2; }
 
-    .card-scene {
+    .card-stack-wrap {
+      position: relative;
       width: min(82vw, 310px);
       aspect-ratio: 63 / 88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stack-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 200, 240, 0.45);
+      background: linear-gradient(155deg, #43175c 0%, #2a0d3d 100%);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .stack-layer.layer-1 { transform: translate(8px, 6px) rotate(2.5deg) scale(0.97); opacity: 0.72; z-index: 1; }
+    .stack-layer.layer-2 { transform: translate(-8px, 10px) rotate(-2.5deg) scale(0.94); opacity: 0.45; z-index: 0; }
+    .stack-layer.is-empty { opacity: 0; pointer-events: none; }
+
+    .card-scene {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
       perspective: 1100px;
       cursor: pointer;
       touch-action: none;
     }
     .card-scene.card-enter { animation: cardDropIn 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes cardDropIn {
-      0% { opacity: 0; transform: translateY(28px) scale(0.86); }
+      0% { opacity: 0; transform: translateY(32px) scale(0.88); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -408,10 +742,7 @@
       color: #fff;
     }
 
-    .card-back.mystery-gold {
-      border-color: #fde047;
-      animation: goldPulse 1.6s ease-in-out infinite;
-    }
+    .card-back.mystery-gold { border-color: #fde047; animation: goldPulse 1.6s ease-in-out infinite; }
     .card-back.mystery-gold .mystery-cover { background: radial-gradient(circle at center, #a16207 0%, #581c87 60%, #2e1065 100%); }
     .card-back.mystery-gold .mystery-frame { border-color: rgba(253, 224, 71, 0.85); }
     .card-back.mystery-gold .mystery-label { color: #fef08a; text-shadow: 0 0 14px rgba(253, 224, 71, 0.8); }
@@ -440,28 +771,7 @@
     .back-note { font-size: 14.5px; line-height: 1.75; color: #fff5fc; flex: 1; display: flex; align-items: center; justify-content: center; white-space: pre-line; }
     .back-footer { font-size: 11px; letter-spacing: 1px; color: rgba(255, 215, 245, 0.65); }
 
-    .controls { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; min-height: 44px; }
-    .btn {
-      border: none;
-      border-radius: 999px;
-      padding: 11px 22px;
-      font-size: 14px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .btn-glass { background: var(--glass); color: #fff; border: 1px solid var(--glass-border); backdrop-filter: blur(10px); }
-    .btn-glass:hover { background: rgba(255,255,255,0.24); }
-    .btn-primary { background: linear-gradient(90deg, #ff7eb9, #c084fc); color: #fff; box-shadow: 0 6px 20px rgba(255, 126, 185, 0.45); }
-    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .btn-gold { background: linear-gradient(90deg, #fbbf24, #f472b6); color: #fff; box-shadow: 0 6px 22px rgba(251, 191, 36, 0.45); }
-
-    /* ==================== 階段三：5 張圖鑑全覽 ==================== */
+    /* ==================== 階段四：5 張圖鑑全覽 ==================== */
     #gallery-stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; animation: fadeIn 0.6s ease; }
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 16px; width: 100%; max-width: 860px; }
     .mini-card {
@@ -507,7 +817,6 @@
     .modal-title { font-size: 20px; font-weight: 700; color: #fef08a; margin-bottom: 10px; }
     .modal-text { font-size: 14.5px; line-height: 1.75; color: #fff4fc; white-space: pre-line; margin-bottom: 18px; }
 
-    /* 3 週年實體風格兌換券 */
     .voucher-ticket {
       position: relative;
       background: linear-gradient(135deg, rgba(255, 224, 130, 0.18), rgba(255, 133, 192, 0.24));
@@ -575,52 +884,91 @@
       </div>
     </section>
 
-    <!-- 階段一：卡包 -->
-    <section id="pack-stage" class="hidden">
-      <div class="pack-wrapper" id="pack-btn">
-        <div class="pack-body">
-          <div class="pack-shine"></div>
-          <div class="pack-anniv">★ 3RD ANNIVERSARY ★</div>
-          <div class="pack-emblem">🎀</div>
-          <div class="pack-title">SuMeowKing</div>
-          <div class="pack-sub">三週年專屬紀念版</div>
-          <div class="pack-count">內含 5 張限定閃卡</div>
-        </div>
+    <!-- 階段一：多包卡包輪盤選擇 -->
+    <section id="pack-select-stage" class="hidden">
+      <div class="carousel-viewport" id="carousel-viewport">
+        <button class="carousel-arrow left" id="prev-pack-btn" aria-label="上一包">‹</button>
+        <div class="carousel-track" id="carousel-track"></div>
+        <button class="carousel-arrow right" id="next-pack-btn" aria-label="下一包">›</button>
       </div>
-      <div class="hint-text">✨ 點擊卡包撕開，迎接我們的 3 週年驚喜 ✨</div>
+      <div class="hint-text" style="font-size:13.5px;">✨ 左右滑動轉動輪盤，挑一包最有感覺的吧 ✨</div>
+      <button class="btn btn-gold" id="pick-center-btn">就決定選這包！➜</button>
     </section>
 
-    <!-- 階段二：單張 3D 閃卡檢視 -->
+    <!-- 階段二：撕開卡包包裝＋滑出卡片 -->
+    <section id="rip-stage" class="hidden">
+      <div class="rip-pack-box" id="rip-pack-box">
+        <div class="rip-inner-pouch"></div>
+        <div class="rip-cards-peek">
+          <div class="peek-card"></div>
+          <div class="peek-card"></div>
+          <div class="peek-card">✦</div>
+        </div>
+        <div class="rip-glow-core" id="rip-glow-core"></div>
+
+        <div class="rip-top-flap" id="rip-top-flap">
+          <div class="pack-crimp top"></div>
+          <div class="rip-flap-code" id="rip-flap-code">PACK NO.01</div>
+        </div>
+
+        <div class="rip-body" id="rip-body">
+          <div class="pack-shine"></div>
+          <div class="pack-anniv">★ 3RD ANNIVERSARY ★</div>
+          <div class="pack-emblem" id="rip-body-emblem">🎀</div>
+          <div class="pack-title">SuMeowKing</div>
+          <div class="pack-sub">三週年專屬紀念版</div>
+          <div class="pack-count" id="rip-body-code">內含 5 張限定閃卡</div>
+          <div class="pack-crimp bottom"></div>
+        </div>
+
+        <div class="rip-track" id="rip-track">
+          <div class="rip-line-bg">
+            <div class="rip-progress-line" id="rip-progress-line"></div>
+          </div>
+          <div class="rip-handle" id="rip-handle">➜</div>
+        </div>
+      </div>
+
+      <div class="hint-text" id="rip-hint">✂️ 按住發光箭頭，向右滑動撕開包裝 ➜</div>
+      <button class="btn btn-glass" id="back-to-wheel-btn">← 重新挑一包</button>
+    </section>
+
+    <!-- 階段三：單張 3D 閃卡檢視（疊牌抽卡） -->
     <section id="reveal-stage" class="hidden">
       <div class="progress-bar" id="progress-bar"></div>
 
-      <div class="card-scene" id="card-scene">
-        <div class="card-rotator" id="card-rotator">
-          <div class="card-face card-front" id="card-front">
-            <img id="card-img" src="" alt="紀念卡牌" />
-            <div class="holo-overlay"></div>
-            <div class="glare-overlay"></div>
-          </div>
+      <div class="card-stack-wrap">
+        <div class="stack-layer layer-2" id="stack-layer-2"></div>
+        <div class="stack-layer layer-1" id="stack-layer-1"></div>
 
-          <div class="card-face card-back" id="card-back">
-            <div class="mystery-cover" id="mystery-cover">
-              <div class="mystery-frame">
-                <div class="pack-shine"></div>
-                <div class="mystery-icon" id="mystery-icon">✨</div>
-                <div class="mystery-label" id="mystery-label">第 1 張閃卡</div>
-                <div class="mystery-tap">點擊翻開揭曉</div>
-              </div>
+        <div class="card-scene" id="card-scene">
+          <div class="card-rotator" id="card-rotator">
+            <div class="card-face card-front" id="card-front">
+              <img id="card-img" src="" alt="紀念卡牌" />
+              <div class="holo-overlay"></div>
+              <div class="glare-overlay"></div>
             </div>
 
-            <div class="story-content hidden" id="story-content">
-              <div>
-                <div class="back-rarity" id="back-rarity">AR</div>
-                <div class="back-title" id="back-title">卡片名稱</div>
-                <div class="back-meta" id="back-meta">2026 • 專屬回憶</div>
-                <div class="back-divider"></div>
+            <div class="card-face card-back" id="card-back">
+              <div class="mystery-cover" id="mystery-cover">
+                <div class="mystery-frame">
+                  <div class="pack-shine"></div>
+                  <div class="mystery-icon" id="mystery-icon">✨</div>
+                  <div class="mystery-label" id="mystery-label">第 1 張閃卡</div>
+                  <div class="mystery-tap">點擊翻開揭曉</div>
+                </div>
               </div>
-              <div class="back-note" id="back-note">回憶小語</div>
-              <div class="back-footer">Illus. 黃阿龍 2026 ✦ 點擊翻回正面</div>
+
+              <div class="story-content hidden" id="story-content">
+                <div>
+                  <div class="back-rarity" id="back-rarity">AR</div>
+                  <div class="back-title" id="back-title">卡片名稱</div>
+                  <div class="back-meta" id="back-meta">2026 • 專屬回憶</div>
+                  <div class="back-divider"></div>
+                </div>
+                <div class="back-note" id="back-note">回憶小語</div>
+                <div class="back-footer">Illus. 黃阿龍 2026 ✦ 點擊翻回正面</div>
+              </div>
             </div>
           </div>
         </div>
@@ -634,11 +982,11 @@
       </div>
     </section>
 
-    <!-- 階段三：全覽圖鑑 -->
+    <!-- 階段四：全覽圖鑑 -->
     <section id="gallery-stage" class="hidden">
       <div class="controls">
         <button class="btn btn-gold" id="easter-btn">🎁 開啟 3 週年隱藏彩蛋</button>
-        <button class="btn btn-glass" id="replay-btn">✨ 重新開包</button>
+        <button class="btn btn-glass" id="replay-btn">✨ 回輪盤重挑卡包</button>
       </div>
       <div class="gallery-grid" id="gallery-grid"></div>
     </section>
@@ -715,6 +1063,18 @@
       voucherDesc: "憑此券可指定一頓大餐或實現一個小願望（點擊蓋章領取！）"
     };
 
+    // 輪盤上的 8 包限定卡包外觀（皆會開出這 5 張珍藏卡）
+    const PACK_STYLES = [
+      { code: "NO.01", emblem: "🎀", tag: "莓果限定版", gradient: "linear-gradient(145deg, #ff9ed2 0%, #c084fc 48%, #7e3af2 100%)" },
+      { code: "NO.02", emblem: "🍓", tag: "甜蜜草莓包", gradient: "linear-gradient(145deg, #fb7185 0%, #f472b6 48%, #9333ea 100%)" },
+      { code: "NO.03", emblem: "🌸", tag: "櫻花紛飛包", gradient: "linear-gradient(145deg, #fbcfe8 0%, #d8b4fe 48%, #7c3aed 100%)" },
+      { code: "NO.04", emblem: "👑", tag: "閃耀金粉包", gradient: "linear-gradient(145deg, #fde047 0%, #f472b6 50%, #9333ea 100%)" },
+      { code: "NO.05", emblem: "💜", tag: "夢幻紫星包", gradient: "linear-gradient(145deg, #c4b5fd 0%, #a855f7 50%, #581c87 100%)" },
+      { code: "NO.06", emblem: "🌈", tag: "極光彩虹包", gradient: "linear-gradient(145deg, #93c5fd 0%, #e879f9 50%, #fb7185 100%)" },
+      { code: "NO.07", emblem: "🌙", tag: "月夜棉花糖", gradient: "linear-gradient(145deg, #f0abfc 0%, #818cf8 50%, #4c1d95 100%)" },
+      { code: "NO.08", emblem: "💖", tag: "心動週年包", gradient: "linear-gradient(145deg, #f9a8d4 0%, #c084fc 50%, #be185d 100%)" }
+    ];
+
     // =================================================================
     // 以下為互動特效程式
     // =================================================================
@@ -730,10 +1090,26 @@
     const lockError = document.getElementById("lock-error");
     const unlockBtn = document.getElementById("unlock-btn");
 
-    const packStage = document.getElementById("pack-stage");
+    const packSelectStage = document.getElementById("pack-select-stage");
+    const carouselViewport = document.getElementById("carousel-viewport");
+    const carouselTrack = document.getElementById("carousel-track");
+
+    const ripStage = document.getElementById("rip-stage");
+    const ripPackBox = document.getElementById("rip-pack-box");
+    const ripGlowCore = document.getElementById("rip-glow-core");
+    const ripTopFlap = document.getElementById("rip-top-flap");
+    const ripBody = document.getElementById("rip-body");
+    const ripFlapCode = document.getElementById("rip-flap-code");
+    const ripBodyEmblem = document.getElementById("rip-body-emblem");
+    const ripBodyCode = document.getElementById("rip-body-code");
+    const ripTrack = document.getElementById("rip-track");
+    const ripProgressLine = document.getElementById("rip-progress-line");
+    const ripHandle = document.getElementById("rip-handle");
+    const ripHint = document.getElementById("rip-hint");
+
     const revealStage = document.getElementById("reveal-stage");
-    const galleryStage = document.getElementById("gallery-stage");
-    const packBtn = document.getElementById("pack-btn");
+    const stackLayer1 = document.getElementById("stack-layer-1");
+    const stackLayer2 = document.getElementById("stack-layer-2");
     const cardScene = document.getElementById("card-scene");
     const cardRotator = document.getElementById("card-rotator");
     const cardFront = document.getElementById("card-front");
@@ -753,11 +1129,13 @@
     const progressBar = document.getElementById("progress-bar");
     const flipBtn = document.getElementById("flip-btn");
     const nextBtn = document.getElementById("next-btn");
+
+    const galleryStage = document.getElementById("gallery-stage");
     const galleryGrid = document.getElementById("gallery-grid");
     const easterModal = document.getElementById("easter-modal");
     const voucherTicket = document.getElementById("voucher-ticket");
 
-    // 計算在一起天數
+    // 計算在一起天數（+1 把第一天也算進去）
     const startMs = new Date(START_DATE + "T00:00:00").getTime();
     const diffDays = Math.max(1, Math.floor((Date.now() - startMs) / 86400000) + 1);
     document.getElementById("days-counter").innerHTML =
@@ -783,7 +1161,7 @@
     document.getElementById("voucher-name").textContent = EASTER_EGG.voucherName;
     document.getElementById("voucher-desc").textContent = EASTER_EGG.voucherDesc;
 
-    // ==================== 粒子噴發系統（愛心＋金星＋彩帶） ====================
+    // ==================== 粒子系統（愛心彩帶 + 撕包火花） ====================
     const canvas = document.getElementById("confetti-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -807,8 +1185,7 @@
         const speed = Math.random() * 9 + 4;
         const isEmoji = Math.random() < 0.45;
         particles.push({
-          x: originX,
-          y: originY,
+          x: originX, y: originY,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 4,
           size: isEmoji ? (Math.random() * 14 + 12) : (Math.random() * 7 + 5),
@@ -818,7 +1195,31 @@
           rotation: Math.random() * 360,
           vRot: (Math.random() - 0.5) * 10,
           alpha: 1,
-          gravity: 0.22
+          gravity: 0.22,
+          decay: 0.011
+        });
+      }
+      if (!animId) animateParticles();
+    }
+
+    function spawnTearSparks(x, y, count = 4) {
+      const colors = ["#ffffff", "#fef08a", "#ff85c0", "#e9d5ff"];
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI * 0.8 + Math.random() * Math.PI * 1.1;
+        const speed = Math.random() * 4.5 + 1.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: Math.random() * 4.5 + 2.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          symbol: "✦",
+          isEmoji: Math.random() < 0.3,
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 16,
+          alpha: 1,
+          gravity: 0.14,
+          decay: 0.032
         });
       }
       if (!animId) animateParticles();
@@ -834,7 +1235,7 @@
         p.vy += p.gravity;
         p.vx *= 0.985;
         p.rotation += p.vRot;
-        p.alpha -= 0.011;
+        p.alpha -= p.decay;
 
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.alpha);
@@ -848,7 +1249,7 @@
           ctx.fillText(p.symbol, 0, 0);
         } else {
           ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
         }
         ctx.restore();
       }
@@ -861,13 +1262,20 @@
       }
     }
 
-    // 通關密語驗證
+    function triggerFlash(isMur) {
+      gachaFlash.className = "gacha-flash";
+      void gachaFlash.offsetWidth;
+      gachaFlash.classList.add(isMur ? "flash-gold" : "flash-normal");
+    }
+
+    // ==================== 階段零：通關密語驗證 ====================
     function checkPasscode() {
       const val = passcodeInput.value.trim();
       if (val.toLowerCase() === PASSCODE.trim().toLowerCase()) {
         lockError.textContent = "";
         lockStage.classList.add("hidden");
-        packStage.classList.remove("hidden");
+        packSelectStage.classList.remove("hidden");
+        renderCarousel();
       } else {
         lockError.textContent = "密語不對喔，再想一下下 🙈";
         lockCard.classList.remove("shake");
@@ -881,25 +1289,268 @@
       if (e.key === "Enter") checkPasscode();
     });
 
-    // 撕開卡包
-    packBtn.addEventListener("click", () => {
-      packBtn.classList.add("opening");
+    // ==================== 階段一：卡包輪盤選擇 ====================
+    const PACK_COUNT = PACK_STYLES.length;
+    let carouselPos = 0;
+    let targetPos = 0;
+    let carouselRaf = null;
+    let isCarouselDragging = false;
+    let carouselStartX = 0;
+    let carouselStartPos = 0;
+    let carouselMoved = 0;
+
+    const wheelEls = PACK_STYLES.map((p, i) => {
+      const el = document.createElement("div");
+      el.className = "wheel-pack";
+      el.style.background = p.gradient;
+      el.dataset.idx = i;
+      el.innerHTML = `
+        <div class="pack-crimp top"></div>
+        <div class="pack-shine"></div>
+        <div class="wheel-pack-code">${p.code}</div>
+        <div class="wheel-pack-emblem">${p.emblem}</div>
+        <div class="wheel-pack-title">SuMeowKing</div>
+        <div class="wheel-pack-sub">${p.tag}</div>
+        <div class="wheel-pack-footer">3RD ANNIV • 5 CARDS</div>
+        <div class="pack-crimp bottom"></div>
+      `;
+      carouselTrack.appendChild(el);
+      return el;
+    });
+
+    function getCircularDelta(index, pos) {
+      let d = index - pos;
+      return (((d % PACK_COUNT) + PACK_COUNT + PACK_COUNT / 2) % PACK_COUNT) - PACK_COUNT / 2;
+    }
+
+    function renderCarousel() {
+      const isNarrow = window.innerWidth < 520;
+      const spreadX = isNarrow ? 215 : 310;
+
+      wheelEls.forEach((el, i) => {
+        const d = getCircularDelta(i, carouselPos);
+        const absD = Math.abs(d);
+
+        if (absD > 2.65) {
+          el.style.opacity = "0";
+          el.style.pointerEvents = "none";
+          return;
+        }
+
+        const tx = Math.sin(d * 0.56) * spreadX;
+        const ty = absD * absD * 10;
+        const scale = Math.max(0.58, 1 - absD * 0.16);
+        const rot = d * 6;
+        const opacity = Math.max(0.18, 1 - absD * 0.3);
+
+        el.style.opacity = opacity.toFixed(3);
+        el.style.zIndex = String(Math.round(100 - absD * 20));
+        el.style.transform = `translate(${tx}px, ${ty}px) scale(${scale}) rotate(${rot}deg)`;
+        el.style.filter = absD < 0.25 ? "brightness(1.06)" : `brightness(${Math.max(0.62, 1 - absD * 0.16)})`;
+        el.style.pointerEvents = "auto";
+        el.classList.toggle("is-center", absD < 0.25);
+      });
+    }
+
+    function animateCarousel() {
+      const diff = targetPos - carouselPos;
+      if (Math.abs(diff) < 0.004) {
+        carouselPos = targetPos;
+        renderCarousel();
+        carouselRaf = null;
+        return;
+      }
+      carouselPos += diff * 0.16;
+      renderCarousel();
+      carouselRaf = requestAnimationFrame(animateCarousel);
+    }
+
+    function spinTo(newTarget) {
+      targetPos = newTarget;
+      if (!carouselRaf) carouselRaf = requestAnimationFrame(animateCarousel);
+    }
+
+    window.addEventListener("resize", renderCarousel);
+
+    carouselViewport.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".carousel-arrow")) return;
+      isCarouselDragging = true;
+      carouselStartX = e.clientX;
+      carouselStartPos = carouselPos;
+      carouselMoved = 0;
+      if (carouselRaf) { cancelAnimationFrame(carouselRaf); carouselRaf = null; }
+      try { carouselViewport.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    carouselViewport.addEventListener("pointermove", (e) => {
+      if (!isCarouselDragging) return;
+      const dx = e.clientX - carouselStartX;
+      carouselMoved = Math.max(carouselMoved, Math.abs(dx));
+      const unitPx = window.innerWidth < 520 ? 150 : 190;
+      carouselPos = carouselStartPos - dx / unitPx;
+      renderCarousel();
+    });
+
+    function finishCarouselDrag(e) {
+      if (!isCarouselDragging) return;
+      isCarouselDragging = false;
+      if (carouselMoved < 10) {
+        const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest(".wheel-pack");
+        if (hit) {
+          const idx = Number(hit.dataset.idx);
+          const d = getCircularDelta(idx, carouselPos);
+          if (Math.abs(d) < 0.35) {
+            openRipStage(idx);
+            return;
+          }
+          spinTo(carouselPos + d);
+          return;
+        }
+      }
+      spinTo(Math.round(carouselPos));
+    }
+
+    carouselViewport.addEventListener("pointerup", finishCarouselDrag);
+    carouselViewport.addEventListener("pointercancel", finishCarouselDrag);
+
+    document.getElementById("prev-pack-btn").addEventListener("click", () => {
+      spinTo(Math.round(targetPos) - 1);
+    });
+    document.getElementById("next-pack-btn").addEventListener("click", () => {
+      spinTo(Math.round(targetPos) + 1);
+    });
+    document.getElementById("pick-center-btn").addEventListener("click", () => {
+      const idx = ((Math.round(targetPos) % PACK_COUNT) + PACK_COUNT) % PACK_COUNT;
+      openRipStage(idx);
+    });
+
+    // ==================== 階段二：滑動撕開包裝 ====================
+    let ripProgress = 0;
+    let isRipDragging = false;
+    let ripStartX = 0;
+    let ripBaseProgress = 0;
+    let isRipComplete = false;
+    let lastSparkAt = 0;
+
+    function openRipStage(packIndex) {
+      const style = PACK_STYLES[packIndex];
+      ripTopFlap.style.backgroundImage = style.gradient;
+      ripBody.style.backgroundImage = style.gradient;
+      ripFlapCode.textContent = `PACK ${style.code} • ${style.tag}`;
+      ripBodyEmblem.textContent = style.emblem;
+      ripBodyCode.textContent = `${style.code} • 內含 5 張限定閃卡`;
+
+      // 重置撕開狀態
+      ripProgress = 0;
+      isRipComplete = false;
+      isRipDragging = false;
+      ripPackBox.classList.remove("is-tearing", "is-ripped", "shaking");
+      ripTopFlap.classList.remove("fly-off", "snap-back");
+      ripProgressLine.classList.remove("snap-back");
+      ripHandle.classList.remove("snap-back", "dragging");
+      ripTrack.classList.remove("hidden");
+      ripHint.textContent = "✂️ 按住發光箭頭，向右滑動撕開包裝 ➜";
+      applyRipVisual(0);
+
+      packSelectStage.classList.add("hidden");
+      ripStage.classList.remove("hidden");
+    }
+
+    function applyRipVisual(p) {
+      const maxHandlePx = Math.max(120, ripTrack.clientWidth - 44);
+      ripProgressLine.style.width = `${p * 100}%`;
+      ripHandle.style.left = `${p * maxHandlePx}px`;
+
+      // 頂蓋從右下方支點順時針掀開（左側先被撕起來！）
+      const angle = p * 14;
+      const shiftX = p * 18;
+      const shiftY = -p * 16;
+      ripTopFlap.style.transform = `translate(${shiftX}px, ${shiftY}px) rotate(${angle}deg)`;
+
+      ripGlowCore.style.opacity = String(Math.pow(p, 1.25));
+      ripGlowCore.style.transform = `scaleY(${0.25 + p * 1.1})`;
+
+      ripPackBox.classList.toggle("is-tearing", p > 0.08 && !isRipComplete);
+      ripPackBox.classList.toggle("shaking", p > 0.35 && !isRipComplete);
+    }
+
+    function completeRip() {
+      if (isRipComplete) return;
+      isRipComplete = true;
+      isRipDragging = false;
+      ripProgress = 1;
+      applyRipVisual(1);
+
+      ripPackBox.classList.remove("shaking");
+      ripTrack.classList.add("hidden");
+      ripTopFlap.classList.add("fly-off");
+      ripPackBox.classList.add("is-ripped");
+      ripHint.textContent = "✨ 卡包已撕開！正在抽出閃卡... ✨";
+
+      triggerFlash(false);
+      launchCelebration(45);
+
+      // 讓卡片先滑出亮相，再銜接進抽卡疊牌畫面
       setTimeout(() => {
-        packStage.classList.add("hidden");
-        packBtn.classList.remove("opening");
+        ripStage.classList.add("hidden");
         fromGallery = false;
         currentIndex = 0;
         showCard(0, false);
         revealStage.classList.remove("hidden");
-      }, 520);
-    });
-
-    function triggerFlash(isMur) {
-      gachaFlash.className = "gacha-flash";
-      void gachaFlash.offsetWidth;
-      gachaFlash.classList.add(isMur ? "flash-gold" : "flash-normal");
+      }, 1050);
     }
 
+    ripTrack.addEventListener("pointerdown", (e) => {
+      if (isRipComplete) return;
+      isRipDragging = true;
+      ripStartX = e.clientX;
+      ripBaseProgress = ripProgress;
+      ripTopFlap.classList.remove("snap-back");
+      ripProgressLine.classList.remove("snap-back");
+      ripHandle.classList.remove("snap-back");
+      ripHandle.classList.add("dragging");
+      try { ripTrack.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    ripTrack.addEventListener("pointermove", (e) => {
+      if (!isRipDragging || isRipComplete) return;
+      const trackWidth = Math.max(180, ripTrack.clientWidth * 0.72);
+      const nextP = Math.max(0, Math.min(1, ripBaseProgress + (e.clientX - ripStartX) / trackWidth));
+      ripProgress = nextP;
+      applyRipVisual(ripProgress);
+
+      const now = performance.now();
+      if (ripProgress > 0.05 && now - lastSparkAt > 36) {
+        lastSparkAt = now;
+        const rect = ripTrack.getBoundingClientRect();
+        spawnTearSparks(rect.left + ripProgress * rect.width, rect.top + rect.height / 2, 4);
+      }
+
+      if (ripProgress >= 0.65) completeRip();
+    });
+
+    function releaseRip() {
+      if (!isRipDragging || isRipComplete) return;
+      isRipDragging = false;
+      ripHandle.classList.remove("dragging");
+      if (ripProgress < 0.65) {
+        ripProgress = 0;
+        ripTopFlap.classList.add("snap-back");
+        ripProgressLine.classList.add("snap-back");
+        ripHandle.classList.add("snap-back");
+        applyRipVisual(0);
+      }
+    }
+    ripTrack.addEventListener("pointerup", releaseRip);
+    ripTrack.addEventListener("pointercancel", releaseRip);
+
+    document.getElementById("back-to-wheel-btn").addEventListener("click", () => {
+      ripStage.classList.add("hidden");
+      packSelectStage.classList.remove("hidden");
+      renderCarousel();
+    });
+
+    // ==================== 階段三：單張抽卡與 3D 翻面 ====================
     function showCard(index, skipMystery = false) {
       const card = CARDS[index];
       const isMur = card.rarity === "MUR";
@@ -911,6 +1562,11 @@
       backTitle.textContent = card.title;
       backMeta.textContent = card.meta;
       backNote.textContent = card.note;
+
+      // 更新剩餘疊牌視覺
+      const remaining = fromGallery ? 0 : (CARDS.length - 1 - index);
+      stackLayer1.classList.toggle("is-empty", remaining < 1);
+      stackLayer2.classList.toggle("is-empty", remaining < 2);
 
       progressBar.innerHTML = CARDS.map((_, i) => {
         const cls = i === index ? "active" : (i < index ? "done" : "");
@@ -1050,6 +1706,7 @@
       }
     });
 
+    // ==================== 階段四：圖鑑與彩蛋 ====================
     function openGallery() {
       revealStage.classList.add("hidden");
       galleryStage.classList.remove("hidden");
@@ -1072,7 +1729,6 @@
       });
     }
 
-    // 彩蛋與兌換券互動
     document.getElementById("easter-btn").addEventListener("click", () => {
       easterModal.classList.remove("hidden");
       launchCelebration(70);
@@ -1091,7 +1747,8 @@
     });
     document.getElementById("replay-btn").addEventListener("click", () => {
       galleryStage.classList.add("hidden");
-      packStage.classList.remove("hidden");
+      packSelectStage.classList.remove("hidden");
+      renderCarousel();
     });
   </script>
 </body>
